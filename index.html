@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="sl"><head><meta charset="utf-8">
+<title>Jadralno padalo</title>
+<meta name="claude:search" content="Low poly paragliding simulator in Slovenian. Play school hops at Prebold, free flight from real Slovenian launch sites built from elevation data (Slajka, Gabrška gora, Blegoš, Ratitovec, Kriška gora, Gozd), seven exercises and acro training above Lake Bohinj, a spot landing contest at Slajka or a cross-country task. Pick one of 26 real wing models, air and wind. Run to launch, use thermals and ridge lift. Collapses, stalls, spirals and surges come from the wing physics.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;1,800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#17303a;--paper:#fff6e6;--coral:#f0503c;--sun:#ffc23d;--teal:#1f7a86}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#9fd0d6;color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;border-radius:10px;padding:0 14px;background:var(--paper)}
+button:hover{background:#fff}button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none;font-variant-numeric:tabular-nums}
+#hud button{pointer-events:auto}
+#lc{position:absolute;left:16px;top:14px;width:196px;display:grid;gap:8px}
+#dat{display:block;width:100%;height:auto;font-family:Rubik,sans-serif;filter:drop-shadow(0 3px 5px #17303a59)}#dat .e{font-size:13px;font-weight:500}#dat .r{text-anchor:end}#kR,#aW,#aT{transform-box:view-box;transform-origin:50px 167px}
+#top{position:absolute;right:16px;top:14px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 290px)}
+#top button{font-size:14px;padding:0 12px}
+#msg{position:absolute;left:50%;top:72px;transform:translateX(-50%);text-align:center;font-weight:700;font-size:clamp(20px,3.4vw,30px);line-height:1.15;color:#fff;background:var(--coral);padding:8px 18px;border-radius:12px;opacity:0;transition:opacity .25s;width:max-content;max-width:88vw}
+#msg small{display:block;font-weight:400;font-size:15px}#msg.info{background:var(--teal)}
+#wing{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);width:min(430px,94vw);height:auto}
+#ex.tla button:not([data-k=bar]){display:none}#lib{position:absolute;left:16px;bottom:16px;width:132px;height:132px}
+#ex{position:absolute;right:16px;bottom:16px;display:flex;flex-direction:column;gap:6px;width:172px}
+#ex button{font-size:14px;text-align:left;display:flex;justify-content:space-between;align-items:center;touch-action:none}
+kbd{font:500 13px Rubik,sans-serif;background:#17303a1c;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.pad{position:absolute;bottom:0;top:36%;width:50%;pointer-events:auto;touch-action:none}
+@media(max-width:760px){#lib{left:10px;bottom:236px;width:104px;height:104px}#task{padding:7px 10px;font-size:13px}#task div:not(.zdaj){display:none}#msg{top:auto;bottom:158px}#lc{width:158px;left:10px;top:10px}#top{right:10px;top:10px;max-width:calc(100% - 218px)}#ex{bottom:236px;right:10px;width:118px;gap:4px}#ex kbd{display:none}#top .x{display:none}}
+@media(max-width:760px) and (max-height:720px){#lc{width:136px}#ex{bottom:166px}#ex button{min-height:37px}}
+@media(max-height:560px){#lc{width:142px;top:10px}#task div:not(.zdaj){display:none}#ex{gap:4px}#ex button{min-height:36px}}
+#end{position:fixed;inset:0;display:grid;overflow:auto;padding:20px}
+#end{place-items:center;background:#17303a66}#end .card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:26px;align-items:center;width:min(920px,100%)}#eM{display:block;width:100%;height:auto;aspect-ratio:7/5;border-radius:12px;background:#d6dba0}@media(max-width:760px){#end .card{grid-template-columns:minmax(0,1fr);gap:14px;width:min(470px,100%)}}
+.card{background:var(--paper);border-radius:18px;padding:clamp(18px,3vw,30px);width:min(470px,100%)}
+h1{margin:0 0 6px;font-size:clamp(34px,5vw,46px);line-height:1.02;font-weight:700;letter-spacing:-.01em}
+h2{margin:0 0 8px;font-size:28px;line-height:1.1}p{margin:0 0 14px}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:500;padding:0;margin-bottom:6px}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:6px}
+body.zima #wing,body.zima #ex button,body.zima #top button{filter:drop-shadow(0 1px 3px #17303a8c)}@media(max-width:760px) and (max-height:790px){#teren{overflow:auto;pointer-events:auto}#teren>*{flex-shrink:0}#teren>.nav{position:sticky;bottom:0}}#oL{grid-template-columns:repeat(4,minmax(0,1fr))}.opt button{background:#efe2c8;padding:6px}.opt button:hover{background:#e7d6b3}.opt button[aria-pressed=true]{background:var(--ink)}
+.go{background:var(--coral);color:#fff;font-weight:700;font-size:19px;width:100%;min-height:54px}.go:hover{background:#d9402d}
+.keys{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:14px;margin:4px 0 0;align-items:baseline}.keys dt{white-space:nowrap}.keys dd{margin:0}
+.res{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0 0 16px}.res dd{margin:0;font-weight:700;text-align:right}
+.pick{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px;align-items:center;text-align:center;margin:0 0 8px}.pick>button{background:var(--ink);color:var(--paper);height:52px;padding:0;display:grid;place-items:center}.pick>button:hover{background:var(--teal)}.pick>button svg{width:20px}.pick small{display:block;font-size:13px;line-height:1.1}.pick b{font-size:23px;line-height:1.15;margin-right:0}
+#dC{display:flex;gap:4px;justify-content:center}#dC i{width:34px;height:12px;border-radius:5px;border:1.5px solid #fff6e6}
+.inf{margin:0;font-size:14px;line-height:1.35}#oR{display:flex;flex-wrap:wrap}#oR button{flex:1 1 auto;padding:0 6px;min-height:40px;font-size:14px;white-space:nowrap}#pod{grid-template-columns:repeat(4,auto)}
+#oW{display:grid;grid-template-columns:1.9fr repeat(8,minmax(0,1fr));gap:4px}#oW button{padding:0;font-size:14px;border-radius:8px}#oW button.dober{box-shadow:inset 0 -4px 0 #4fb0b8}
+#takt{margin:8px 0 0;padding:7px 9px;border-radius:9px;background:var(--ink);color:var(--paper)}#takt strong{display:block;font-size:17px;color:var(--sun)}#takt small{display:block;font-size:12px}
+#task{background:var(--paper);border-radius:14px;padding:9px 13px;font-size:14px;line-height:1.3}#task b{display:block;margin-bottom:3px}#task div{opacity:.62;padding:1px 0}#task .zdaj{opacity:1;font-weight:500}#task .ok{opacity:1;color:#1a6b45}#task .ok::before{content:"✓ "}#task small{display:block;font-size:13px;font-weight:400;opacity:.85}
+.ar{display:inline-block;width:14px;height:14px;margin-right:5px;vertical-align:-2px}.go:disabled{background:#c9a08f;cursor:default}#bars{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:14px;margin:0}#bars dd{margin:0}#bars dd:nth-of-type(odd){height:9px;border-radius:5px;background:#ffffff26;overflow:hidden}#bars i{display:block;height:100%;background:var(--coral);transition:width .3s}
+
+summary{cursor:pointer;font-weight:500;padding:12px 0 0;min-height:44px}.keys dd:empty{display:none}.keys dt:has(+dd:empty){grid-column:1/-1;font-weight:500;margin-top:6px}
+.pick{margin:0}.pick>button{background:#ffffff1f;color:var(--paper)}.pick>button:hover{background:var(--teal)}
+/* meni: en korak na zaslon, padalo ali teren ostane viden */
+#menu{position:fixed;inset:0;pointer-events:none;color:var(--paper)}
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:clamp(14px,3vw,34px)}
+.scr>*{pointer-events:auto}.scr h1,.scr h2{font-style:italic;font-weight:800;color:var(--ink);margin:0;pointer-events:none;letter-spacing:-.02em;-webkit-text-stroke:.13em var(--paper);paint-order:stroke fill;stroke-linejoin:round}
+.scr h1{font-size:clamp(46px,9vw,104px);line-height:.88}.scr h2{font-size:clamp(34px,5.4vw,60px);line-height:.95}
+.list{display:grid;gap:8px;width:min(340px,100%)}.list button{background:var(--ink);color:var(--paper);text-align:left;font-weight:500;font-size:20px;min-height:58px;padding:8px 20px;border-radius:12px}.list button:hover,.list button:focus-visible{background:var(--teal)}.list .p{background:var(--coral)}.list .p:hover,.list .p:focus-visible{background:#d9402d}
+.kart{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(10px,1.8vw,20px);width:min(calc(var(--n)*350px),100%);flex:0 1 480px;min-height:0;align-self:center}
+.kart button{display:flex;flex-direction:column;padding:0;overflow:hidden;text-align:left;border-radius:18px;background:var(--ink);color:var(--paper);min-height:0;transition:transform .16s ease-out}.kart img{flex:1 1 0;min-height:0;width:100%;height:0;object-fit:cover;object-position:50% 30%;display:block}.kart span{display:block;padding:14px 18px 16px}.kart b{display:block;font-size:clamp(20px,2.3vw,27px);font-weight:700;line-height:1.15}.kart small{display:block;font-size:15px;line-height:1.35;margin-top:4px;min-height:2.7em;opacity:.88}
+.kart button:hover,.kart button:focus-visible{background:var(--teal);transform:translateY(-5px)}.kart button:focus-visible{outline:4px solid var(--sun);outline-offset:0}#igra .nav,#sklop .nav{width:min(1050px,100%)}@media(prefers-reduced-motion:reduce){.kart button{transition:none}}
+.plo{background:var(--ink);border-radius:18px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 30px;width:min(980px,100%);align-self:center}
+.plo .s{display:grid;gap:12px;align-content:center}.plo .opt button,#oW button,.seg button{background:#ffffff1f;color:var(--paper)}.plo .opt button:hover,#oW button:hover,.seg button:hover{background:#ffffff3a}.plo button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--paper)!important;color:var(--ink)!important}
+.plo fieldset{margin:0}.plo legend{font-size:14px;opacity:.85}.fak{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 14px;margin:0}.fak dt{font-size:13px;opacity:.8;grid-row:1}.fak dd{margin:0;font-size:19px;font-weight:700;grid-row:2}
+.nav{display:flex;justify-content:space-between;gap:10px;width:min(980px,100%);align-self:center}.nav button{min-height:54px;padding:0 24px;font-weight:500;background:var(--ink);color:var(--paper)}.nav button:hover{background:var(--teal)}.nav .go{width:auto;min-width:190px;background:var(--coral);font-weight:700}.nav .go:hover{background:#d9402d}.nav .go:disabled{background:#6d5a55}
+.moc{display:grid;grid-template-columns:auto minmax(0,1fr) 112px;gap:12px;align-items:center;font-size:14px}.moc input{width:100%;height:36px;margin:0;accent-color:var(--sun)}.moc output{text-align:right;font-weight:500;white-space:nowrap}
+.nas{background:var(--ink);border-radius:18px;padding:18px 22px;width:min(560px,100%);display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 22px;align-items:center;overflow:auto;min-height:0}.nas input[type=range]{width:100%;height:44px;accent-color:var(--sun);margin:0}.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px}.seg button{padding:0 6px;font-size:15px}
+.nas .keys{grid-column:1/-1;margin:0;font-size:15px}.nas kbd{background:#ffffff26}.nas p{grid-column:1/-1;margin:0;font-size:13px;opacity:.85}
+#premor{background:#17303a59;justify-content:center;align-items:center}#premor h2{color:var(--ink)}
+@media(max-width:760px){.plo{grid-template-columns:minmax(0,1fr);padding:14px;gap:12px}.pick{grid-template-columns:46px minmax(0,1fr) 46px}.nav .go{min-width:0;flex:1}.nav button{padding:0 16px}#oW{grid-template-columns:repeat(9,minmax(0,1fr))}#oW button{font-size:13px}.list button{font-size:18px;min-height:50px}.nas{grid-template-columns:minmax(0,1fr);gap:4px;padding:14px 16px}.nas .keys{grid-template-columns:auto 1fr}}
+@media(max-width:640px) and (orientation:portrait){.kart{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);flex:0 1 calc(var(--n)*180px)}.kart button{flex-direction:row;align-items:stretch}.kart img{flex:0 0 46%;width:46%;height:100%}.kart span{align-self:center;padding:10px 14px}.kart b{font-size:21px}.kart small{min-height:0}}
+@media(max-height:620px){.scr{overflow:auto;pointer-events:auto}.scr>*{flex-shrink:0}.scr>.nav{position:sticky;bottom:0}.scr h1{font-size:46px}.list{gap:5px}.list button{min-height:44px;padding:5px 16px;font-size:17px}.kart{flex:1 0 210px}.kart span{padding:8px 13px 10px}.kart b{font-size:19px}.kart small{font-size:13px;line-height:1.25;margin-top:2px;min-height:2.5em}#igra h2,#sklop h2{font-size:32px}.plo{padding:11px 16px;gap:8px 24px}.plo .s{gap:7px}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.two button:last-child{background:#efe2c8}
+</style></head><body>
+<canvas id="c" aria-label="Pogled na let"></canvas>
+<div id="hud" hidden>
+  <div class="pad" id="padL" style="left:0" hidden></div><div class="pad" id="padR" style="right:0" hidden></div>
+  <div id="lc"><svg id="dat" viewBox="0 0 200 312" role="img" aria-label="Variometer">
+    <defs><linearGradient id="oh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4246"/><stop offset=".08" stop-color="#23292c"/><stop offset="1" stop-color="#171b1d"/></linearGradient></defs>
+    <rect width="200" height="312" rx="22" fill="url(#oh)"/><rect x="1.500" y="1.500" width="197" height="309" rx="20.500" fill="none" stroke="#59646a" stroke-opacity=".6"/>
+    <rect x="9" y="9" width="182" height="276" rx="9" fill="#0c0f10"/><rect x="11" y="11" width="178" height="272" rx="7" fill="#c6cfb8"/>
+    <g fill="#5e6a70"><circle cx="86" cy="298" r="2"/><circle cx="93" cy="298" r="2"/><circle cx="100" cy="298" r="2"/><circle cx="107" cy="298" r="2"/><circle cx="114" cy="298" r="2"/></g>
+    <g fill="#10170f"><rect x="16" y="18" width="13" height="96" fill="none" stroke="#10170f" stroke-width="1.200"/><rect id="vB" x="17.500" y="66" width="10" height="2"/><g id="vS"></g>
+    <text class="e" x="44" y="26" id="gg"></text><text class="e r" x="184" y="26">m/s</text><text id="v" class="r" x="185" y="66" font-size="46" font-weight="700">0,0</text>
+    <text class="e" x="44" y="88">Višina</text><text id="alt" class="r" x="184" y="89" font-size="20" font-weight="700"></text><text class="e" x="44" y="111">Nad tlemi</text><text id="agl" class="r" x="184" y="112" font-size="17" font-weight="600"></text>
+    <path d="M12 121H188M12 211H188M100 211V247M12 247H188" stroke="#10170f" stroke-width="1.200" fill="none"/>
+    <circle cx="50" cy="167" r="34" fill="none" stroke="#10170f" stroke-width="1.500"/><g id="kR"></g><g id="aW"><path d="M50 148l11 17h-6.500v19h-9v-19H39z"/></g><g id="aT"><path d="M50 122.500l7.500 11.500h-15z" stroke="#c6cfb8"/></g>
+    <text id="wN" class="e" x="98" y="138">Veter</text><text id="wV" x="98" y="156" font-size="17" font-weight="700"></text><text id="dN" class="e" x="98" y="180">Tarča</text><text id="dst" x="98" y="199" font-size="17" font-weight="700"></text>
+    <text class="e" x="18" y="225">V zraku</text><text class="r" x="95" y="242" font-size="17" font-weight="700"><tspan id="spd"></tspan><tspan font-size="11" font-weight="400"> km/h</tspan></text><text class="e" x="106" y="225">Po tleh</text><text class="r" x="184" y="242" font-size="17" font-weight="700"><tspan id="gs"></tspan><tspan font-size="11" font-weight="400"> km/h</tspan></text>
+    <path id="vG" fill-opacity=".8"/></g></svg><div id="task" hidden></div></div>
+  <div id="top"><button id="bCam">Pogled</button><button id="bAir" aria-pressed="false">Pokaži veter</button><button id="bSlow" aria-pressed="false">Počasi</button><button id="bFast" aria-pressed="false">Hitro 3×</button><button id="bSnd" class="x" aria-pressed="true">Zvok</button><button id="bFull" class="x">Cel zaslon</button><button id="bMenu">Meni</button></div>
+  <div id="msg" role="status"></div>
+  <svg id="wing" viewBox="0 0 430 132" role="img" aria-label="Stanje kupole in zavor"></svg>
+  <svg id="lib" viewBox="0 0 120 120" style="display:none" role="img" aria-label="Lega krila nad pilotom"></svg>
+  <div id="ex"><button data-k="al">Zapri levo <kbd>1</kbd></button><button data-k="ac">Frontalno <kbd>2</kbd></button><button data-k="ar">Zapri desno <kbd>3</kbd></button><button data-k="ears" aria-pressed="false">Ušesa <kbd>4</kbd></button><button data-k="bar">Speed <kbd>↑</kbd></button><button data-k="res">Rezerva <kbd>R</kbd></button></div>
+</div>
+<div id="menu">
+<section class="scr" id="glavni"><h1>Jadralno<br>padalo</h1><div class="list"><button class="p" data-go="igra">Nova igra</button><button data-go="nast">Nastavitve</button><button data-go="tipke">Kako se leti</button><button id="mFull">Cel zaslon</button></div></section>
+<section class="scr" id="igra" hidden><h2>Izberi igro</h2><div class="kart" id="mL" style="--n:3"></div><div class="nav"><button data-back>Nazaj</button></div></section>
+<section class="scr" id="sklop" hidden><h2 id="sH"></h2><div class="kart" id="sL"></div><div class="nav"><button data-back>Nazaj</button></div></section>
+<section class="scr" id="teren" hidden><h2>Teren</h2><div style="flex:1;pointer-events:none"></div>
+ <div class="plo"><div class="s"><div class="pick"><button id="sP" aria-label="Prej: vzletišče"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div aria-live="polite"><small>Vzletišče</small><b id="nS"></b></div><button id="sN" aria-label="Naslednje: vzletišče"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7 -7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><dl class="fak" id="fak"></dl><p id="sI" class="inf"></p><fieldset><legend>Letni čas</legend><div class="opt" id="oL"><button data-v="pomlad">Pomlad</button><button data-v="poletje">Poletje</button><button data-v="jesen">Jesen</button><button data-v="zima">Zima</button></div></fieldset></div>
+ <div class="s"><fieldset><legend>Zrak</legend><div class="opt" id="oA"><button data-v="miren">Miren</button><button data-v="termika">Termičen</button><button data-v="mocan">Močan</button></div></fieldset><fieldset><legend>Veter piha od</legend><div id="oW"></div></fieldset><div class="moc"><label for="rV">Moč vetra</label><input type="range" id="rV" min="0" max="10" step="0.5"><output id="oV" for="rV"></output></div><div class="moc"><label for="rB">Meja oblakov</label><input type="range" id="rB" min="300" max="2000" step="50"><output id="oB" for="rB"></output></div><p id="bI" class="inf"></p><p id="wI" class="inf"></p></div></div>
+ <div class="nav"><button data-back>Nazaj</button><button class="go" data-go="garaza">Izberi padalo</button></div></section>
+<section class="scr" id="garaza" hidden><h2>Padalo</h2><div style="flex:1;pointer-events:none"></div>
+ <div class="plo"><div class="s"><div class="opt" id="oR"></div><div class="pick"><button id="tP" aria-label="Prej: krilo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M13 3l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div aria-live="polite"><small id="tN2"></small><b id="nT"></b></div><button id="tN" aria-label="Naslednje: krilo"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3l7 7 -7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><p id="tI" class="inf" style="text-align:center"></p><span id="dC" aria-hidden="true"></span></div>
+ <div class="s"><dl class="fak" id="pod"></dl><dl id="bars"></dl></div></div>
+ <div class="nav"><button data-back>Nazaj</button><button class="go" id="go">Poleti</button></div></section>
+<section class="scr" id="nast" hidden><h2>Nastavitve</h2><div class="nas"><label for="n_zvok">Glasnost</label><input type="range" id="n_zvok" min="0" max="10" step="1"><label for="n_glasba">Glasba v meniju</label><input type="range" id="n_glasba" min="0" max="10" step="1"><label for="n_vario">Vario</label><input type="range" id="n_vario" min="0" max="10" step="1"><label for="n_veter">Šum vetra</label><input type="range" id="n_veter" min="0" max="10" step="1">
+ <span>Opozorila</span><div class="seg" id="n_opoz"><button data-v="vse">Vsa</button><button data-v="nevarna">Nevarnosti</button><button data-v="brez">Brez</button></div>
+ <span>Črta do tal</span><div class="seg" id="n_crta"><button data-v="1">Vklopljena</button><button data-v="0">Izklopljena</button></div>
+ <span>Podrobnosti tal</span><div class="seg" id="n_graf"><button data-v="visoke">Visoke</button><button data-v="nizke">Nizke</button></div></div><div class="nav" style="align-self:start"><button data-back>Nazaj</button></div></section>
+<section class="scr" id="tipke" hidden><h2>Kako se leti</h2><div class="nas"><div id="kD" style="grid-column:1/-1"><dl class="keys"><dt>Telo</dt><dd></dd><dt><kbd>W</kbd> <kbd>S</kbd></dt><dd>na tleh: teci, ustavi in stopi nazaj</dd><dt><kbd>A</kbd> <kbd>D</kbd></dt><dd>na tleh stopi pod krilo, v zraku prenos teže</dd><dt>Komande</dt><dd></dd><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>leva in desna zavora, kratki potegi odpirajo zaprto konico</dd><dt><kbd>↓</kbd></dt><dd>obe zavori: ujame prestrel, če držiš predolgo, sledi zlom</dd><dt><kbd>↑</kbd></dt><dd>speed v zraku</dd><dt><kbd>A</kbd>+<kbd>←</kbd></dt><dd>spirala v levo, <kbd>D</kbd>+<kbd>→</kbd> v desno</dd><dt><kbd>Shift</kbd></dt><dd>zraven zavore: hitro do konca, z eno zavoro gre v negativno</dd><dt>Ostalo</dt><dd></dd><dt><kbd>C</kbd> <kbd>T</kbd></dt><dd>pogled, pokaži zrak</dd><dt><kbd>M</kbd> <kbd>H</kbd></dt><dd>počasi, trikrat hitreje</dd><dt><kbd>P</kbd></dt><dd>premor</dd></dl></div><p id="kT" hidden style="font-size:16px">Levi palec drži levo, desni desno zavoro. Povleci navzdol za več zavore. Na štartu tapni Teci.</p><p>Relief: Terrain Tiles (SRTM in drugi viri). Za igro, ne za načrtovanje letov.</p></div><div class="nav" style="align-self:start"><button data-back>Nazaj</button></div></section>
+<section class="scr" id="premor" hidden><h2>Premor</h2><div class="list"><button class="p" id="pN">Nadaljuj</button><button id="pZ">Začni znova</button><button data-go="nast">Nastavitve</button><button data-go="tipke">Kako se leti</button><button id="pM">Glavni meni</button></div></section>
+</div>
+<div id="end" hidden><div class="card"><canvas id="eM" width="420" height="300" role="img" aria-label="Zemljevid leta"></canvas><div><h2 id="eT"></h2><p id="eP"></p><dl class="res" id="eR"></dl><div class="two"><button class="go" id="again">Še enkrat</button><button id="toMenu">Meni</button></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="physics.js"></script><script src="world.js"></script><script src="launch.js"></script><script src="glasba.js"></script><script src="game.js"></script>
+</body></html>
