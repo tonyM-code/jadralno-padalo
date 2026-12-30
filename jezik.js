@@ -950,6 +950,7 @@ Dolinski|Valley
 Na štart|To launch
 Nalagam …|Loading …
 Nalagam teren …|Loading terrain …
+Nalagam teren {} %|Loading terrain {} %
 Terena ni bilo mogoče naložiti. Izberi ga še enkrat.|The terrain could not be loaded. Choose it again.
 Poskusi znova|Try again
 Štart|Launch
