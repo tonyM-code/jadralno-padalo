@@ -10,21 +10,21 @@
       this.s = Math.random() * 60; this.kick = (Math.random() < .5 ? -1 : 1) * (.25 + .35 * Math.random()) * this.rough;
     }
     step(dt, run, bl, br, side, auto) { // run: 1 naprej, 0 stoj, -1 nazaj; side: 1 levo, -1 desno; auto: pilot sam stopi pod krilo (dotik)
-      this.t += dt; const b = (bl + br) / 2, gust = 1 + .16 * this.rough * Math.sin(this.t * 1.1 + this.s) * Math.sin(this.t * .47 + this.s * 2);
-      const Va = this.va = Math.max(0, this.v) + this.head * gust, q = Va * Va / 36, up = Math.cos(this.th) * Math.cos(this.ph);
+      this.t += dt; const tz = PG.P.tez || 0; const b = (bl + br) / 2, gust = 1 + .16 * this.rough * Math.sin(this.t * 1.1 + this.s) * Math.sin(this.t * .47 + this.s * 2);
+      const su = this.air.sunek ? this.air.sunek(0, 0, 20 + this.t) * .5 : 0, Va = this.va = Math.max(0, this.v) + this.head * gust + su * this.air.d[1], q = Va * Va / 36, up = Math.cos(this.th) * Math.cos(this.ph);
       if (this.fail) { this.f += (.12 - this.f) * dt * 2; this.v *= 1 - dt * 2.5; this.u *= 1 - dt * 3; }
       else {
-        const want = Va > 2.2 && (run > 0 || this.th > -55 * D) ? 1 : .15; this.f += clamp(want - this.f, -dt * .5, dt * (.25 + Va * .16));
-        const back = sstep(-10 * D, -60 * D, this.th) * this.f, drag = q * (1.5 * back + .3 + 1.5 * b), a = run > 0 ? 4.4 * (1 - this.v / 10.2) - drag * .8 : run < 0 ? -4 * (1 + this.v / 1.8) * (this.v > -1.8 ? 1 : 0) - drag * .4 : -3 * clamp(this.v * 2, -1, 1) - drag * .5 * (this.v > 0 ? 1 : .3);
+        const want = Va > 2.2 && (run > 0 || this.th > -55 * D) ? 1 : .15; this.f += clamp(want - this.f, -dt * .5, dt * (.25 + Va * .16) * (1 - .55 * tz));
+        const back = sstep(-10 * D, -60 * D, this.th) * this.f, drag = q * (1.5 * (1 + .5 * tz) * back + .3 + 1.5 * b), a = run > 0 ? 4.4 * (1 - this.v / 10.2) - drag * .8 : run < 0 ? -4 * (1 + this.v / 1.8) * (this.v > -1.8 ? 1 : 0) - drag * .4 : -3 * clamp(this.v * 2, -1, 1) - drag * .5 * (this.v > 0 ? 1 : .3);
         this.acc = a; this.v = clamp(this.v + a * dt, -1.8, 9.4); if (this.v > .5) this.ran += dt;
         const us = clamp(side + (auto ? clamp((bl - br) * -1.6, -1, 1) : 0), -1, 1); this.u += clamp(us * 3.4 - this.u, -11 * dt, 11 * dt);
       }
-      const lift = 5.4 * q * this.f / (1 + .25 * q), eq = 4 * D - 48 * D * b;
+      const lift = 5.4 * (1 - .4 * tz) * q * this.f / (1 + .25 * q), eq = (4 - 15 * tz) * D - 48 * D * b;
       let ath = lift * Math.sin(eq - this.th) + 9.81 / L * .75 * Math.sin(this.th) - (this.fail ? 0 : (this.acc || 0) / L * .5 * Math.cos(this.th)) - this.dth * (.36 / Math.sqrt(PG.P.gnd) * Va / 6 + 3.2 * b + .1);
       this.dth += ath * dt; this.th += this.dth * dt;
       if (this.th < this.min) { this.th = this.min; this.dth = Math.max(0, this.dth); }
       const air = sstep(-60 * D, -35 * D, this.th), n = Math.sin(this.t * 1.7 + this.s) * Math.sin(this.t * .63 + 2 * this.s);
-      const aph = air * (this.ph * (1.0 * (.55 + .45 * this.ease)) + this.rough * .9 * n + (this.t < 9 ? this.kick * .5 : 0) * sstep(0, .3, air) + this.cross * .16 + 3.4 * this.f * Math.min(1.3, q) * (bl - br)) - this.dph * (.9 + 1.2 * b) - (1 - air) * this.ph * 3;
+      const aph = air * (this.ph * (1.0 * (.55 + .45 * this.ease)) + this.rough * .9 * n + (this.t < 9 ? this.kick * .5 : 0) * sstep(0, .3, air) + (this.cross + su * this.air.d[0]) * .16 + 3.4 * this.f * Math.min(1.3, q) * (bl - br)) - this.dph * (.9 + 1.2 * b) - (1 - air) * this.ph * 3;
       this.dph += aph * dt; this.ph += (this.dph - (this.fail ? 0 : air * this.u / L)) * dt;
       if (!this.fail) { if (this.th > 35 * D) this.fail = 'naprej'; else if (Math.abs(this.ph) > 48 * D) this.fail = 'stran'; }
       this.lift = Math.pow(Va / 9.4, 2) * (1 + .9 * b) * this.f * up;                 // delež teže, ki jo nosi krilo
