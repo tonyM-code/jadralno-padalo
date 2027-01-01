@@ -6,6 +6,37 @@ Kako dodaš novo (kopiraj spodnji vzorec nad zadnjo posodobitev):
   ## je podnaslov, vsaka novost pa se začne s pomišljajem -
   Za znakom | je angleški prevod. Če ga ni, se tudi v angleščini pokaže slovensko besedilo.
 
+# Verzija 1.2 - nov videz menija | Version 1.2 - new menu look
+datum: 1. januar 2027 | 1 January 2027
+vrsta: Posodobitev | Update
+
+- Glavni meni v linorezu: izrezan napis, zareze ob robovih, debel rob papirja in napisne tablice. | The main menu as a linocut: a hand-cut title, gouge marks along the edges, a thick paper edge and label plates.
+- Nova črno-bela naslovna slika v linorezu: kozolec, Triglav in padalo. | A new black-and-white title picture: a linocut of a Slovenian hayrack, Triglav and a paraglider.
+- Vse slike nalog, šole in tekmovanj so na novo izrezane. Ko nalogo opraviš, se del slike obarva zeleno. | All mission, school and competition pictures have been cut anew. When you complete a mission, part of its picture turns green.
+- Nova slika pri nalaganju igre. | A new picture on the loading screen.
+- Nova, ročno rezana pisava po celi igri, enaka kot v naslovu. | A new hand-cut typeface throughout the game, matching the title.
+- Stavbe na Blejskem otoku so trdne. V cerkev, zvonik in hiše se lahko zaletiš, ob zidu se podre tudi krilo. | The buildings on Bled Island are solid. You can crash into the church, the bell tower and the houses, and a wall will collapse your wing.
+- Speed se zdaj imenuje pospeševalnik. | The speed control is now called the speed bar.
+- Kamp ob Blejskem jezeru, v Veliki Zaki: šotori, prikolice, hišice in plaža s kopalci. Po jezeru se vozijo supi. | The campsite at Lake Bled, in Velika Zaka: tents, caravans, cabins and a beach with swimmers. Paddleboarders cruise the lake.
+- Smučišče Krvavec nad Ambrožem: gondola, sedežnice, vlečnice in hotel. Pozimi so na progah smučarji. | The Krvavec ski resort above Ambrož: gondola, chairlifts, drag lifts and a hotel. In winter there are skiers on the slopes.
+- Tudi pri tekmovanju prizorišče izbereš na zemljevidu Slovenije. | In competitions you now pick the venue on the map of Slovenia too.
+- Lepše padalo, sedež in pilot: nabrani šivi, gube in prešitja na blagu. Pilot se riše v precej manj kosih, zato je lažji za telefon. | A nicer wing, harness and pilot: gathered seams, creases and stitching in the fabric. The pilot is drawn in far fewer pieces, which is easier on phones.
+- Nova tekmovalca: Uroš in Nagasaki. | New competitors: Uroš and Nagasaki.
+- Pilot zdaj sedi v pravi odprtini sedeža z oblazinjenim robom, prej je trup samo štrlel iz njega. | The pilot now sits in a real opening in the harness with a padded rim; before, the body just stuck out of it.
+- Jakna pilota ima prave pregibe blaga na rokavih, ramena v drugi barvi in manšete. | The pilot's jacket has real fabric folds on the sleeves, shoulders in a second colour and cuffs.
+- Celice padala so bolj napihnjene, šivi med njimi so globlji. | The wing's cells are puffier, with deeper seams between them.
+- Zaprta čelada ima zatemnjen zrcalni vizir: v njem se zrcalijo nebo in hribi, obraz pa se komaj vidi. | The full-face helmet has a dark mirrored visor: it reflects the sky and hills, and the face is barely visible.
+- Novi obliki čelad: odprta ima nizko školjko in mehke naušnike, zaprta pa dolgo brado, večjo odprtino in rep. Pri zaprtih sedežih ima odprta čelada še zložljiv vizir. | New helmet shapes: the open one has a low shell and soft ear pads, the full-face one a long chin, a larger opening and a tail. With pod harnesses the open helmet also gets a flip visor.
+- Pika tekma: med tekmovalci v zraku je dvakrat večji razmik. | Accuracy contest: twice as much space between competitors in the air.
+- Barvne črte na tekmovalnih sedežih tečejo neprekinjeno od nosa do repa. | Colour stripes on competition harnesses now run unbroken from nose to tail.
+- Ozone Submarine in Sublite sta iz svetlečega padalskega blaga, ki proti soncu žari. Submarine ima novo obliko z rebrasto plavutjo. | Ozone Submarine and Sublite are made of shiny wing fabric that glows against the sun. The Submarine has a new shape with a ribbed fin.
+- Turkizno-rumeni pilot ima belo čelado, komolci vseh jaken pa so v barvi rokavov. | The turquoise and yellow pilot has a white helmet, and all jacket elbows match the sleeves.
+- Vpišeš lahko svoje ime ali vzdevek. Kdor ga ne vpiše, je Pilot. | You can enter your name or a nickname. Without one you are Pilot.
+- Knjiga letov ima zavihek Vsi piloti z leti drugih igralcev, pot in višino vsakega leta si lahko ogledaš. | The logbook has an All pilots tab with other players' flights, and you can view the track and height of each one.
+- Leti z duhom: pri izbiri terena vidiš, kdo je tam že letel, in poletiš skupaj z njegovim prosojnim padalom. | Fly with the ghost: when choosing the site you see who has flown there, and you can fly alongside their see-through glider.
+- Tedenske lestvice igralcev za pika tekmo, XC in akro tekmo: rezultat lahko cel teden izboljšuješ, v ponedeljek se začne znova, prvi trije pa so vidni še cel naslednji teden. Tudi tu lahko letiš z duhom. | Weekly player rankings for the accuracy, XC and acro contests: improve your result all week, a new round starts on Monday and the top three stay visible for the whole next week. You can fly with a ghost here too.
+- Pika tekma: računalniški tekmovalci v drugi seriji ne pristajajo več skoraj enako kot v prvi. | Accuracy contest: computer pilots no longer land almost the same in both rounds.
+
 # Verzija 1.1 - Vogel, Triglav in izpitna vprašanja | Version 1.1 - Vogel, Triglav and exam questions
 datum: 1. januar 2027 | 1 January 2027
 vrsta: Velika posodobitev | Major update
@@ -24,13 +55,18 @@ vrsta: Velika posodobitev | Major update
 - 49 vprašanj za vajo. Vsak odgovor pokaže animacija, tudi kaj se zgodi, če je napačen. | 49 practice questions. Every answer is shown as an animation, including what happens when it is wrong.
 
 ## Zemljevid in vario | Map and vario
-- Reliefni zemljevid Slovenije z regijami. Vzletišča, kjer si že letel, so zelena. | A relief map of Slovenia with regions. Launches you have already flown from are green.
+- Reliefni zemljevid Slovenije z regijami. | A relief map of Slovenia with regions.
 - Načrtovanje poti: na zemljevidu označi točke in jih preleti. | Route planning: mark points on the map and fly them.
 - Vario ima nove zaslone: številke, zemljevid in steber. | The vario has new screens: numbers, map and thermal.
 
-## Letenje in narava | Flying and nature
+## Letenje | Flying
 - Planinski orel ali kanja ti pokaže pot do stebra. | A golden eagle or a buzzard shows you the way to a thermal.
 - Hitro 3× deluje samo dovolj visoko nad tlemi, da te ne preseneti pri pristanku. | Fast 3× only works high enough above the ground, so it cannot surprise you on landing.
+
+## Videz | Look
+- Zaslon Kaj je novega, kjer piše, kaj prinese vsaka verzija. | A What's new screen that lists what each version brings.
+- Linorez ob nalaganju igre: najprej črna, potem zelena barva. | A linocut loading screen: black ink first, then green.
+- Mirnejše barve zemljevida. Vzletišča, kjer si že letel, so zelena, druga so črna. | Calmer map colours. Launches you have already flown from are green, the others black.
 - Lepše skale, gozdovi in jezera. | Better looking rocks, forests and lakes.
 
 # Verzija 1.0 - prva izdaja | Version 1.0 - first release
