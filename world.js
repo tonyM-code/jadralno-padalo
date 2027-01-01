@@ -1,7 +1,7 @@
 /* Teren in zrak. Brez podatkov nastane izmišljena dolina, s podatki iz kraji/*.json pa pravi relief. Izmišljena dolina: z južnim grebenom, termika, pobočni vzgornik, turbulenca. */
 (function (root) {
   const { clamp, sstep } = PG; let S = 50, X0 = -4500, Y0 = -3600, NX = 180, NY = 156, site = null, FAR = null, SUN = [-.75, -.5, .62];
-  let LAND = { x: 350, y: -650 }, LAKE = { x: -1750, y: -700, r: 560, z: 372 }, BASE = 2150;
+  let LAKE2 = null, LAND = { x: 350, y: -650 }, LAKE = { x: -1750, y: -700, r: 560, z: 372 }, BASE = 2150;
   let LR = 900; // obseg, v katerem velja gladina jezera
   function raw(x, y) {
     const hill = 26 * Math.sin(x / 310 + 1.3) * Math.sin(y / 270) + 14 * Math.sin(x / 130 + y / 170);
@@ -28,20 +28,21 @@
     const top = q => { const b = sstep(-19, -70, q); return pol(q) * (1 - b) + n * b; }; let z;
     if (d <= d0) z = top(d) - .5 * sstep(d0 - 3, d0, d); else { const q = clamp((d - d0) / r.f, 0, 1), sp = n - r.v * (1 - sstep(r.d + r.f, 132, d)), t = top(d0) - .5; z = t + (sp - t) * Math.min(1, q * 1.06 - .06 * Math.sin(q * 3.14)) + Math.sin(q * 3.14) * (2.2 * Math.sin(x / 4.1 + 1.3 * Math.sin(x / 9)) + 1.5 * Math.sin(x / 1.7 + d / 3) + 1.6 * Math.sin(q * 19 + Math.sin(x / 5) * 1.6)); }
     return (z - n) * wx * sstep(135, 118, d); };
-  function fino() { FINE = null; if (!site?.rob) return; site.rz0 = height(0, 0); const rb = v => Math.ceil(v / S) * S, s = S === 32 ? 1.6 : 1.5, x0 = -rb(90), y0 = -rb(135), n = Math.round(-2 * x0 / s), m = Math.round((rb(90) - y0) / s), h = new Float32Array((n + 1) * (m + 1)), dz = new Float32Array((n + 1) * (m + 1)); for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const x = x0 + i * s, y = y0 + j * s, o = j * (n + 1) + i; dz[o] = robZ(x, -y); h[o] = height(x, y) + dz[o]; } FINE = { s, x0, y0, n, m, h, dz, rob: site.rob.d }; }
+  function fino() { FINE = null; if (!site?.rob) return; site.rz0 = height(0, 0); const rb = v => Math.ceil(v / S) * S, s = S === 32 || S === 40 ? 1.6 : 1.5, x0 = -rb(90), y0 = -rb(135), n = Math.round(-2 * x0 / s), m = Math.round((rb(90) - y0) / s), h = new Float32Array((n + 1) * (m + 1)), dz = new Float32Array((n + 1) * (m + 1)); for (let j = 0; j <= m; j++) for (let i = 0; i <= n; i++) { const x = x0 + i * s, y = y0 + j * s, o = j * (n + 1) + i; dz[o] = robZ(x, -y); h[o] = height(x, y) + dz[o]; } FINE = { s, x0, y0, n, m, h, dz, rob: site.rob.d }; }
   const vF = (x, y) => FINE && x > FINE.x0 && y > FINE.y0 && x < FINE.x0 + FINE.n * FINE.s && y < FINE.y0 + FINE.m * FINE.s;
   const stena = (x, y) => vF(x, y) && Math.hypot(height(x + 1.5, y) - height(x - 1.5, y), height(x, y + 1.5) - height(x, y - 1.5)) > 3.1; // skala: brez dreves in trave
   let SPL = null; const naSpl = (x, y) => { if (SPL === null) return false; const u = x - SPL.x, v = y - SPL.y; return SPL.k ? Math.abs(u * SPL.k[0] + v * SPL.k[1]) < SPL.r && Math.abs(v * SPL.k[0] - u * SPL.k[1]) < SPL.b : Math.abs(u) < SPL.r && Math.abs(v) < SPL.r; }; // k: smer čolna, b: polovica širine
   function height(x, y) {
     if (SPL !== null && naSpl(x, y)) return LAKE.z + SPL.h;
     if (vF(x, y)) { const F = FINE, u = (x - F.x0) / F.s, v = (y - F.y0) / F.s, i = u | 0, j = v | 0, a = u - i, b = v - j, o = j * (F.n + 1) + i, h = F.h, q = o + F.n + 1; return a + b < 1 ? h[o] + (h[o + 1] - h[o]) * a + (h[q] - h[o]) * b : h[q + 1] + (h[q] - h[q + 1]) * (1 - a) + (h[o + 1] - h[q + 1]) * (1 - b); }
-    if (site?.otok) { const o = site.otok, dx = x - o.x, dy = y - o.y; if (dx * dx + dy * dy < o.b * o.b) { const c = Math.cos(o.t), s = Math.sin(o.t), h = otokH(c * dx + s * dy, s * dx - c * dy); if (h > 0) return LAKE.z + h; } }
+    if (site?.otok) { const o = site.otok, dx = x - o.x, dy = y - o.y; if (dx * dx + dy * dy < o.b * o.b) { const c = Math.cos(o.t), s = Math.sin(o.t), h = otokH(c * dx + s * dy, s * dx - c * dy); if (h > 0) return (o.z ?? LAKE.z) + h; } }
     if (FAR && (x < X0 || y < Y0 || x > X0 + NX * S || y > Y0 + NY * S)) return bil(FAR, x, y) - 40;
     const u = clamp((x - X0) / S, 0, NX - .001), v = clamp((y - Y0) / S, 0, NY - .001), i = u | 0, j = v | 0, a = u - i, b = v - j;
     const h00 = at(i, j), h10 = at(i + 1, j), h01 = at(i, j + 1), h11 = at(i + 1, j + 1);
-    return Math.max(a + b < 1 ? h00 + (h10 - h00) * a + (h01 - h00) * b : h11 + (h01 - h11) * (1 - a) + (h10 - h11) * (1 - b), LAKE.z * (Math.hypot(x - LAKE.x, y - LAKE.y) < LR ? 1 : 0));
+    return Math.max(a + b < 1 ? h00 + (h10 - h00) * a + (h01 - h00) * b : h11 + (h01 - h11) * (1 - a) + (h10 - h11) * (1 - b), LAKE.z * (Math.hypot(x - LAKE.x, y - LAKE.y) < LR ? 1 : 0), LAKE2 !== null && Math.hypot(x - LAKE2.x, y - LAKE2.y) < LAKE2.r ? LAKE2.z : -999);
   }
-  const isLake = (x, y) => Math.hypot(x - LAKE.x, (y - LAKE.y)) < LR && (naSpl(x, y) || height(x, y) <= LAKE.z + .01);
+  const jezZ = (x, y) => LAKE2 !== null && Math.hypot(x - LAKE2.x, y - LAKE2.y) < LAKE2.r ? LAKE2.z : LAKE.z; /* drugo jezero na skupnem zemljevidu (Bohinj in Bled) */
+  const isLake = (x, y) => LAKE2 !== null && Math.hypot(x - LAKE2.x, y - LAKE2.y) < LAKE2.r && height(x, y) <= LAKE2.z + .01 || Math.hypot(x - LAKE.x, (y - LAKE.y)) < LR && (naSpl(x, y) || height(x, y) <= LAKE.z + .01);
   // vzletišče: na južnem pobočju pri x=0, kjer je naklon približno 25°
   let START = { x: 0, y: 1700 };
   while (START.y > 600) { START.y -= 5; if ((height(0, START.y + 25) - height(0, START.y - 50)) / 75 > .46) break; }
@@ -55,7 +56,9 @@
   const poseka = (x, y) => { if (site.jase) { const u = x + 2.4 * Math.sin(y / 9), v = y + 2.4 * Math.sin(x / 8); const j = site.jase.some(P => vP(u, v, P)) && !site.luk?.some(P => vP(u, v, P)); if (j || !site.pos) return j; } if (y > 60 || y < -POS.L - 25 || Math.abs(x) > POS.a * 1.25) return false; const q = Math.pow(Math.abs(x + 6 * Math.sin(y / 31)) / POS.a, 2.3) + Math.pow(Math.abs(y - POS.c) / POS.b, 2.3); return q < 1 + .16 * Math.sin(x / 13 + y / 19) + .12 * Math.sin(y / 11 - x / 23) || (Math.abs(x) < 24 && y < 26 && y > -POS.L * .8); };
   const pristJ = (x, y) => { if (site.travnik) return natr(x, y); const dx = x - LAND.x, dy = y - LAND.y, d = Math.hypot(dx, dy); if (d > CLR * 1.2) return false; const a = Math.atan2(dy, dx); return d < CLR * (1 + .1 * Math.sin(3 * a + 1) + .07 * Math.sin(7 * a)); };
   function merPoseko() { CLR = site.clr > 200 ? 190 : site.clr > 150 ? 120 : site.clr; let L = 185; const z0 = height(0, -35) + 1; for (let d = 45; d < site.cor; d += 5) for (const x of [-14, 0, 14]) if (z0 - (d - 35) / 6.5 - height(x, -d) < 17) L = Math.max(L, d + 12); L = Math.min(L, site.cor); POS = { L, a: clamp(L * .31, 46, 60), b: (L + 40) / 2, c: (40 - L) / 2 }; }
+  let UKA = null; /* Ukanc: dolina Savice je gozdnata */
   function forest(x, y) {
+    if (LAKE2 !== null && Math.abs(x) + Math.abs(y) > 1300 && Math.hypot(x - LAND.x, y - LAND.y) > 700) { /* meje gozda niso ravne črte */ const a = sum2(x / 210, y / 210) - .5, b = sum2(x / 210 + 31, y / 210 + 17) - .5, c = sum2(x / 52 + 5, y / 52) - .5, d = sum2(x / 52, y / 52 + 9) - .5; x += 150 * a + 46 * c; y += 150 * b + 46 * d; }
     if (isLake(x, y) || stena(x, y) || site?.vrh && Math.hypot(x - LAND.x, y - LAND.y) < site.vrh * (1 + .06 * Math.sin(5 * Math.atan2(y - LAND.y, x - LAND.x)))) return false; // vrh: jasa na cilju naloge dneva
     if (site?.jasa) { // jasa po posnetku: znotraj je trava, tik ob njej gozd
       const f = -y, ed = E => { let i = 1; while (i < E.length - 1 && E[i][0] < f) i++; const [a, p] = E[i - 1], [b, q] = E[i]; return p + (q - p) * clamp((f - a) / (b - a), 0, 1); };
@@ -67,6 +70,7 @@
     if (site) { // gozd raste na strminah in v grapah, travniki so na položnem in nad gozdno mejo
       if (poseka(x, y) || pristJ(x, y)) return false;
       const h = height(x, y), n = Math.sin(x / 170 + 2 * Math.sin(y / 330)) + Math.sin(y / 150 + 1.7 * Math.sin(x / 270)) + .6 * Math.sin(x / 61 - y / 83);
+      if (LAKE2 !== null) { UKA ??= site.towns.find(t => t[0] === 'Ukanc') || [0, 1e7, 1e7]; return .3 * n + 1.25 * sstep(.14, .42, steep(x, y)) + .66 * sstep(4300, 2300, Math.hypot(x - UKA[1], y - UKA[2])) - 1.7 * sstep(1520, 1740, h + 60 * n) > .42; }
       return .3 * n + 1.25 * sstep(.14, .42, steep(x, y)) - 1.7 * sstep(1380, 1560, h) > .42;
     }
     if (Math.hypot(x - START.x, (y - START.y) * .55) < 170 || Math.hypot(x - LAND.x, y - LAND.y) < 520 || isLake(x, y)) return false;
@@ -76,7 +80,7 @@
   /* gola apnenčasta pobočja nad Vipavsko dolino: pasovi in krpe skale na strmih prisojnih legah; vzgon še vedno računa z gozdom (forest) */
   const kocka = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453; return s - Math.floor(s); }, sum2 = (x, y) => { const i = Math.floor(x), j = Math.floor(y), a = x - i, b = y - j, u = a * a * (3 - 2 * a), v = b * b * (3 - 2 * b); return (kocka(i, j) * (1 - u) + kocka(i + 1, j) * u) * (1 - v) + (kocka(i, j + 1) * (1 - u) + kocka(i + 1, j + 1) * u) * v; };
   const KRAS = { Kovk: .655, Lijak: .69 };
-  function skale(x, y) { if (site?.skala && !KRAS[site.name]) return steep(x, y) > .4 && vL(x, y, site.skala); if (!KRAS[site?.name] || Math.abs(x) < 34 && y > -38 && y < 60) return false; const gx = height(x + 45, y) - height(x - 45, y), gy = height(x, y + 45) - height(x, y - 45), s = Math.hypot(gx, gy) / 90; if (site.skala && s > .22 && vL(x, y, site.skala)) return true; if (s < .36 || gy < -.25 * Math.abs(gx) || Math.hypot(x - LAND.x, y - LAND.y) < 200) return false;
+  function skale(x, y) { if (LAKE2 !== null) { const h = height(x, y); if (h < 1950 && h > LAKE.z + 12) { /* stene nad jezerom: svetla rebra in grape med gozdom, robovi so raztrgani */ const s = Math.hypot(height(x + 170, y) - height(x - 170, y), height(x, y + 170) - height(x, y - 170)) / 340, n = .55 * sum2(x / 95 + y / 160 + 3, y / 110 - x / 170) + .3 * sum2(x / 31 - y / 50, y / 36 + x / 55 + 8) + .15 * sum2(x / 12, y / 12), v = site.skala && s > .3 && vL(x + 170 * (sum2(x / 120 + 7, y / 120) - .5) + 60 * (sum2(x / 28, y / 28 + 3) - .5), y + 170 * (sum2(x / 120, y / 120 + 11) - .5) + 60 * (sum2(x / 28 + 5, y / 28) - .5), site.skala); return s + (n - .5) * 1.5 > (v ? .72 : 1.08); } if (h > 1950 && h + 90 * Math.sin(x / 47 + 2 * Math.sin(y / 71)) + 70 * Math.sin(y / 39 + x / 93) > 2130) return true; } if (site?.skala && !KRAS[site.name]) return steep(x, y) > .4 && vL(x, y, site.skala); if (!KRAS[site?.name] || Math.abs(x) < 34 && y > -38 && y < 60) return false; const gx = height(x + 45, y) - height(x - 45, y), gy = height(x, y + 45) - height(x, y - 45), s = Math.hypot(gx, gy) / 90; if (site.skala && s > .22 && vL(x, y, site.skala)) return true; if (s < .36 || gy < -.25 * Math.abs(gx) || Math.hypot(x - LAND.x, y - LAND.y) < 200) return false;
     const h = height(x, y), z0 = height(0, 0), n = .36 * sum2(x / 62 + 9, h / 21 + y / 210) + .4 * sum2(x / 23 + h / 60, y / 19 + 40) + .24 * sum2(x / 170 + 3, y / 140 + 7); return n > (KRAS[site.name]) - .17 * sstep(.4, .85, s) - .07 * sstep(z0 - 330, z0 - 60, h); }
   const gozdV = (x, y) => forest(x, y) && !skale(x, y);
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -102,7 +106,7 @@
   const naG = (t, d) => { const G = site.greb, f = clamp(t, 0, .9999) * (G.length - 1), i = f | 0, a = f - i, [x, y] = G[i], [u, v] = G[i + 1], l = Math.hypot(u - x, v - y); return [x + (u - x) * a - (v - y) / l * d, y + (v - y) * a + (u - x) / l * d]; }; // točka ob grebenu, d metrov za robom
   const setBase = z => { BASE = z; };
   function use(d) {
-    seed = 7; FINE = null; if (!d) { LR = 900; site = FAR = null; ({ S, X0, Y0, NX, NY, H, LAND, LAKE, START, TH, BASE, SUN, ROADS, RIVERS } = builtin); return; }
+    seed = 7; FINE = null; LAKE2 = d?.lake2 || null; UKA = null; if (!d) { LR = 900; site = FAR = null; ({ S, X0, Y0, NX, NY, H, LAND, LAKE, START, TH, BASE, SUN, ROADS, RIVERS } = builtin); return; }
     site = d; ({ S, X0, Y0, NX, NY } = d); H = new Float32Array((NX + 1) * (NY + 1)); d.h.forEach((q, j) => q.forEach((v, i) => H[j * (NX + 1) + i] = v / 10)); GR = null; if (d.k4) redko(d.k4);
     ROADS = d.roads; RIVERS = d.rivers; FAR = { ...d.far, h: d.fh }; LAND = { x: d.land[0], y: d.land[1] }; LR = d.lake ? d.lake.r : 900; LAKE = d.lake ? { x: d.lake.x || 0, y: d.lake.y || 0, r: 1900, z: d.lake.z } : { x: 1e7, y: 1e7, r: 1, z: -999 }; START = { x: 0, y: d.st || 0 }; fino(); merPoseko(); BASE = d.tps.length ? 2750 : clamp(d.z + 950, 1900, 2600);
     const a = d.az * Math.PI / 180, f = [Math.sin(a), Math.cos(a)], w = (e, n) => [-e * f[1] + n * f[0], -(e * f[0] + n * f[1])]; SUN = [...w(-.45, -.78), .62];
@@ -203,6 +207,6 @@
       return [u * A * env, v * A * env, w * A * env * 1.5];
     }
   }
-  root.W = { splav: s => { SPL = s; }, naSpl, DEL, setBase, dolina, stebri, at, height, get poseka() { return POS; }, get fina() { return FINE; }, jasno: (x, y) => !!site && poseka(x, y), stena, natr: trata, otokH, isLake, forest: gozdV, skale, grobo, naG, odG, steep, AIR, Air, rnd, use, bil, local, azimuth, windDir, wind0 };
+  root.W = { splav: s => { SPL = s; }, naSpl, DEL, setBase, dolina, stebri, at, height, get poseka() { return POS; }, get fina() { return FINE; }, jasno: (x, y) => !!site && poseka(x, y), stena, natr: trata, otokH, isLake, jezZ, forest: gozdV, skale, grobo, naG, odG, steep, AIR, Air, rnd, use, bil, local, azimuth, windDir, wind0 };
   for (const [k, f] of Object.entries({ S: () => S, X0: () => X0, Y0: () => Y0, NX: () => NX, NY: () => NY, START: () => START, LAND: () => LAND, LAKE: () => LAKE, TH: () => TH, BASE: () => BASE, SUN: () => SUN, DRIFT: () => DRIFT, DOL: () => DOL, ROADS: () => ROADS, RIVERS: () => RIVERS, site: () => site, FAR: () => FAR })) Object.defineProperty(root.W, k, { get: f });
 })(typeof window === 'undefined' ? globalThis : window);

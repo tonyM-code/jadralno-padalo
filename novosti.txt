@@ -1,0 +1,40 @@
+Tukaj piše, kaj je novega v igri. Najnovejša posodobitev je na vrhu.
+
+Kako dodaš novo (kopiraj spodnji vzorec nad zadnjo posodobitev):
+  # začne posodobitev: verzija in naslov
+  datum: in vrsta: sta pod naslovom
+  ## je podnaslov, vsaka novost pa se začne s pomišljajem -
+  Za znakom | je angleški prevod. Če ga ni, se tudi v angleščini pokaže slovensko besedilo.
+
+# Verzija 1.1 - Vogel, Triglav in izpitna vprašanja | Version 1.1 - Vogel, Triglav and exam questions
+datum: 1. januar 2027 | 1 January 2027
+vrsta: Velika posodobitev | Major update
+
+## Novi kraji | New places
+- Vogel: štart na Orlovih glavah. Pozimi smučišče dela, na progah so smučarji. | Vogel: launch from Orlove Glave. In winter the ski resort is open and skiers are on the slopes.
+- Velika karta od Bohinja do Bleda, s Triglavom, Aljaževim stolpom in kočo na Kredarici. | A large map from Bohinj to Bled, with Triglav, Aljaž Tower and the hut at Kredarica.
+- Polhograjska gora: kratek in strm štart pod cerkvijo sv. Lovrenca. | Polhograjska gora: a short, steep launch below the church of St Lawrence.
+
+## Nove naloge | New missions
+- Pozdrav s Triglava: z Orlovih glav do Aljaževega stolpa in pristanek na Kredarici. | Greetings from Triglav: from Orlove Glave to Aljaž Tower, then land at Kredarica.
+- Kepanje na Voglu: iz zraka zadeni tri smučarje. | Snowball fight on Vogel: hit three skiers from the air.
+- V Dražgošah ni več treba pristati. Ko zmanjka balončkov, se naloga konča v zraku. | No need to land in Dražgoše any more. When you run out of balloons, the mission ends in the air.
+
+## Izpitna vprašanja | Exam questions
+- 49 vprašanj za vajo. Vsak odgovor pokaže animacija, tudi kaj se zgodi, če je napačen. | 49 practice questions. Every answer is shown as an animation, including what happens when it is wrong.
+
+## Zemljevid in vario | Map and vario
+- Reliefni zemljevid Slovenije z regijami. Vzletišča, kjer si že letel, so zelena. | A relief map of Slovenia with regions. Launches you have already flown from are green.
+- Načrtovanje poti: na zemljevidu označi točke in jih preleti. | Route planning: mark points on the map and fly them.
+- Vario ima nove zaslone: številke, zemljevid in steber. | The vario has new screens: numbers, map and thermal.
+
+## Letenje in narava | Flying and nature
+- Planinski orel ali kanja ti pokaže pot do stebra. | A golden eagle or a buzzard shows you the way to a thermal.
+- Hitro 3× deluje samo dovolj visoko nad tlemi, da te ne preseneti pri pristanku. | Fast 3× only works high enough above the ground, so it cannot surprise you on landing.
+- Lepše skale, gozdovi in jezera. | Better looking rocks, forests and lakes.
+
+# Verzija 1.0 - prva izdaja | Version 1.0 - first release
+datum: december 2026 | December 2026
+vrsta: Izid igre | Game release
+
+- Prva izdaja igre. | First release of the game.

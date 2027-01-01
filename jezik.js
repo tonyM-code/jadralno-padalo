@@ -1,6 +1,70 @@
 /* Slovensko / angleško. Igra je napisana v slovenščini; ob izbiri EN se besedila sproti prevedejo, preden se izrišejo. {} v ključu ujame karkoli in se prenese v prevod. */
 const JEZIK = (() => {
   const T = `Pomlad|Spring
+Izpitna vprašanja|Exam questions
+Kaj je novega|What's new
+Pozdrav s Triglava|Greetings from Triglav
+Z Orlovih glav nad Aljažev stolp, 14 km.|From Orlove Glave to Aljaž Tower, 14 km.
+prelet stolpa, pristanek ob koči|pass the tower, land by the hut
+Vzleti z Orlovih glav, preleti Bohinj in se dvigni nad Triglav. Nad Aljaževim stolpom pomahaj planincem, potem pristani na Kredarici zraven koče. Pomagaj si s Hitro 3×.|Launch from Orlove Glave, cross Bohinj and climb above Triglav. Wave to the hikers at Aljaž Tower, then land at Kredarica next to the hut. Fast 3× helps.
+Orlove glave|Orlove Glave
+Kredarica|Kredarica
+Pomahaj|Wave
+Pomahaj planincem|Wave to the hikers
+Leti nizko mimo Aljaževega stolpa in jim pomahaj.|Fly low past Aljaž Tower and wave to them.
+Kepanje na Voglu|Snowball fight on Vogel
+Trije smučarji na Voglu čakajo na kepo.|Three skiers on Vogel are waiting for a snowball.
+trije zadeti smučarji|three skiers hit
+Zima je in na Voglu je gneča. Vzleti z Orlovih glav in z dvajsetimi kepami zadeni vsaj tri smučarje. Ne pozabi, da se peljejo. Šteje čas do tretjega zadetka, pristati ni treba.|It is winter and Vogel is busy. Launch from Orlove Glave and hit at least three skiers with twenty snowballs. Remember, they are moving. The time to the third hit counts, no need to land.
+Vrzi kepo|Throw a snowball
+Beli krog kaže, kam bo padla. Meri malo pred smučarja, ker se pelje.|The white ring shows where it will land. Aim slightly ahead of the skier, who is moving.
+Planinci ti mahajo nazaj|The hikers wave back
+Zdaj pristani na Kredarici|Now land at Kredarica
+Aljažev stolp|Aljaž Tower
+Pomahaj nad Aljaževim stolpom|Wave above Aljaž Tower
+bližje kot 300 m|closer than 300 m
+Pristani na Kredarici|Land at Kredarica
+na tarči ob koči|on the target by the hut
+Najprej moraš preleteti Aljažev stolp.|You have to fly past Aljaž Tower first.
+Planinci na Triglavu ti mahajo|The hikers on Triglav are waving to you
+Trije zadeti!|Three hit!
+Uživaj v razgledu|Enjoy the view
+Zadetek!|Hit!
+Zadeti smučarji: {} od 3|Skiers hit: {} of 3
+Meri malo pred smučarja|Aim slightly ahead of the skier
+Zadeti: {} od 3|Hit: {} of 3
+Kep je zmanjkalo|Out of snowballs
+kep še {}|{} snowballs left
+Konec čez {} s|Ends in {} s
+Zadel si {} od 3 smučarjev.|You hit {} of 3 skiers.
+Smučar|Skier
+Balončkov je zmanjkalo|Out of balloons
+vsaj 15 mokrih|at least 15 soaked
+Pripravljam zemljevid …|Preparing the map …
+Gorenjska|Upper Carniola
+Dolenjska|Lower Carniola
+Notranjska|Inner Carniola
+Štajerska|Styria
+Koroška|Carinthia
+Bela krajina|White Carniola
+Vsa vprašanja|All questions
+{} vprašanj|{} questions
+najboljše {} %|best {} %
+Za izpit: vsaj {} %|To pass: at least {} %
+Poglej animacijo|Watch the animation
+Pokaži še enkrat|Show again
+Pokaži pravilno|Show the right one
+Naslednje|Next
+Končaj|Finish
+Pravilno|Correct
+Ni pravilno|Not correct
+Rezultat|Result
+Ponovi napačne|Repeat the wrong ones
+Predmeti|Subjects
+Opravljeno!|Passed!
+Še malo vaje|A bit more practice
+Zapri vprašanja|Close questions
+Vprašanja so v slovenščini, kot na izpitu.|The questions are in Slovenian, as in the exam.
 Oblaki|Clouds
 Naravni|Natural
 Hitrejši|Faster
@@ -45,7 +109,7 @@ Jadralno|Para
 padalstvo|gliding
 Slovenija|Slovenia
 Avtor:|Author:
-Verzija: 1.0|Version: 1.0
+Verzija: 1.1|Version: 1.1
 Nova igra|New game
 Nastavitve|Settings
 Knjiga letov|Logbook
@@ -225,6 +289,60 @@ Stebri|Thermals
 Zemljevid|Map
 Počasi|Slow
 Hitro 3×|Fast 3×
+Označi si svojo pot|Mark your route
+Avstrija|Austria
+Italija|Italy
+Madžarska|Hungary
+Hrvaška|Croatia
+Jadransko morje|Adriatic Sea
+Bosna in Hercegovina|Bosnia and Herzegovina
+Zemljevid Slovenije|Map of Slovenia
+Izberi regijo|Choose a region
+Klikni vzletišče. Zelena so tista, kjer si že letel.|Click a launch site. Green ones are where you have already flown.
+Tu si že letel|You have flown here
+Povleci in obrni pokrajino.|Drag to turn the landscape.
+Klikni vzletišče.|Click a launch site.
+Vsa Slovenija|All of Slovenia
+Tu še ni vzletišč.|No launch sites here yet.
+Odpri zemljevid Slovenije|Open the map of Slovenia
+Izberi, kam hočeš leteti|Choose where you want to fly
+Klikni na zemljevid in dodaj točko. Zadnja je cilj.|Click the map to add a point. The last one is the goal.
+Zemljevid za načrtovanje poti|Route planning map
+Še brez točk|No points yet
+Razveljavi|Undo
+Pobriši vse|Clear all
+Končano|Done
+Tja karta ne seže|The map does not reach there
+Največ 9 točk|9 points at most
+Točka {}|Point {}
+{} točka, {} km|{} point, {} km
+{} točki, {} km|{} points, {} km
+{} točke, {} km|{} points, {} km
+{} točk, {} km|{} points, {} km
+Cilj je dosežen!|Goal reached!
+Tvoja pot preletena v {}|Your route flown in {}
+Tvoja pot: {} od {}|Your route: {} of {}
+Zaslon na variu|Vario screen
+V jedru|In the core
+Številke|Numbers
+Steber|Thermal
+Zamenjaj zaslon (V)|Change screen (V)
+Vario: številke|Vario: numbers
+Vario: zemljevid|Vario: map
+Vario: steber|Vario: thermal
+Finesa do cilja|Glide to goal
+Išči dviganje|Search for lift
+Jedro|Core
+levo|left
+desno|right
+naravnost|ahead
+za tabo|behind
+Prenizko za Hitro 3×|Too low for Fast 3×
+Deluje, ko si vsaj 70 m nad tlemi|Works from 70 m above the ground
+Hitro 3× deluje šele v zraku|Fast 3× only works in the air
+Vsaj 70 m nad tlemi|At least 70 m above the ground
+Hitro 3× se je izklopil|Fast 3× switched off
+Do tal je manj kot 70 m|Less than 70 m to the ground
 Zvok|Sound
 Zaslon|Screen
 Zapri|Close
@@ -319,6 +437,8 @@ Ambrož pod Krvavcem|Ambrož below Krvavec
 Grad pri Cerkljah|Grad near Cerklje
 Zelo ozka poseka med smrekami, spodaj je ovinek ceste. Vzleti naravnost.|A very narrow strip among spruces with a road bend below. Take off straight ahead.
 Štart je po smučarski poseki proti SV, čez kočo. Za Poljane zavij desno čez Četeno Ravan in vmes ujemi steber.|Launch down the ski-slope clearing to the NE, over the hut. For Poljane turn right over Četena Ravan and catch a thermal on the way.
+Kratek in strm štart tik pod cerkvijo sv. Lovrenca. Pristanek je ob kozolcu v Polhovem Gradcu.|A short, steep launch right below the church of St Lawrence. You land by the hayrack in Polhov Gradec.
+Vzletiš na Orlovih glavah, tik ob sedežnici, in pristaneš pri Kramarju ob jezeru. Pozimi smučišče dela. Naprej lahko letiš do Triglava ali vse do Bleda.|You launch at Orlove Glave, right by the chairlift, and land at Kramar by the lake. In winter the ski resort is running. From here you can fly on to Triglav or all the way to Bled.
 polje pri Martinjaku|field near Martinjak
 Pod tabo je Cerkniško jezero.|Lake Cerknica lies below you.
 Vrhnika pri Ložu|Vrhnika near Lož
@@ -334,11 +454,11 @@ Pod štartom je pastirska ograja, do nje moraš že leteti. Pristanek je v Hotav
 Spotaknil si se čez ograjo|You tripped over the fence
 Odlepi se, preden pritečeš do nje|Lift off before you reach it
 Škofjeloško hribovje|Škofja Loka Hills
-Bled in Bohinj|Bled and Bohinj
+Julijske Alpe|Julian Alps
 Karavanke in Kamniške Alpe|Karavanke, Kamnik Alps
-Primorska|Primorska
-Notranjska|Notranjska
-Štajerska|Štajerska
+Primorska|Slovene Littoral
+Notranjska in Ljubljana|Inner Carniola and Ljubljana
+Štajerska in Koroška|Styria and Carinthia
 Pokrajina|Region
 Preleti Ratitovec, pristani in se vpiši na Bevkovem vrhu, cilj je v Hotavljah.|Fly over Ratitovec, land and sign the log on Bevkov vrh, goal is in Hotavlje.
 Bohinjsko jezero|Lake Bohinj
@@ -561,7 +681,7 @@ Pošiljanje zdaj ne gre. Komentar je shranjen in se pošlje ob naslednjem obisku
 Osveži proslavo pri spomeniku.|Cool off the celebration at the monument.
 vsaj 15 mokrih in pristanek|at least 15 people wet and a landing
 Mokra proslava|Wet celebration
-Pri spomeniku v Dražgošah je proslava in sonce žge. S spodnjega štarta nad vasjo odnesi dvajset vodnih balončkov in osveži čim več ljudi. Višino si nabereš v stebru ob spomeniku. Potem pristani v Rudnem.|There is a celebration at the Dražgoše monument and the sun is burning. Take twenty water balloons from the lower launch above the village and cool off as many people as you can. Gain height in the thermal next to the monument. Then land in Rudno.
+Pri spomeniku v Dražgošah je proslava in sonce žge. S spodnjega štarta nad vasjo odnesi dvajset vodnih balončkov in osveži čim več ljudi. Višino si nabereš v stebru ob spomeniku. Ko zmanjka balončkov, je naloge konec, pristati ni treba.|There is a celebration at the Dražgoše monument and the sun is burning. Take twenty water balloons from the lower launch above the village and cool off as many people as you can. Gain height in the thermal next to the monument. When you run out of balloons the task ends, no need to land.
 Vrzi balonček|Drop balloon
 Beli krog na tleh kaže, kam bi padel. Spusti ga, ko je krog med ljudmi.|The white ring on the ground shows where it would land. Let go when the ring is over the people.
 Vsi so mokri!|Everyone is wet!
