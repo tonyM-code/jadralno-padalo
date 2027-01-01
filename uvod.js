@@ -95,10 +95,10 @@ const UVOD = (() => {
       ['vreca', [], '', 'Poglej veter', 'Prileti proti vetru, da si pri tleh počasnejši.'],
       ['visoko', ['←', '→'], 'Ena zavora', 'Previsoko?', 'Višino izgubi z osmicami pred tarčo, ne nad njo.'],
       ['dotik', ['↓'], 'Obe zavori', 'Zadnji metri', 'Z zavorama uravnavaš, kje se dotakneš tal.']] },
-    xc: { n: 'XC tekma', p: 'Dolg prelet, okoli 37 km. Devet tekmovalcev leti isto progo kot ti.', d: 'Med dolgim letom si pomagaj s tipko H, ki čas pospeši trikrat.', t2: 'Med dolgim letom si pomagaj z gumbom Hitro 3×.', g: 'Začni tekmo', k: [
+    xc: { n: 'XC tekma', p: 'Dolg prelet, okoli 37 km. Štirinajst tekmovalcev leti isto progo kot ti.', d: 'Med dolgim letom si pomagaj s tipko H, ki čas pospeši trikrat.', t2: 'Med dolgim letom si pomagaj z gumbom Hitro 3×.', g: 'Začni tekmo', k: [
       ['proga', [], '', 'Proga', 'Preleti Ratitovec, pristani in se vpiši na Bevkovem vrhu, končaj v Hotavljah.'],
       ['steber', ['E'], 'Stebri', 'Naberi višino', 'Kroži v stebru pod oblakom, da pridobiš višino.'],
-      ['speed', ['↑'], 'Speed', 'Med stebri', 'S speedom letiš hitreje, a hitreje tudi padaš.'],
+      ['speed', ['↑'], 'Pospeševalnik', 'Med stebri', 'S pospeševalnikom letiš hitreje, a hitreje tudi padaš.'],
       ['zemlj', ['Z'], 'Zemljevid', 'Zemljevid', 'Na njem vidiš progo in naslednjo točko.']] }
   };
   const el = (t, c, s) => { const e = document.createElement(t); if (c) e.className = c; if (s) e.textContent = s; return e; };

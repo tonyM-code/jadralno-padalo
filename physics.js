@@ -56,7 +56,7 @@
     ['ion', 'Nova Ion 7', 'nizki B', 'B', 5.17, 51, 3, 1.05, .9, .75, 1, 'Vsestransko, okretno.'],
     ['knight', 'Triple Seven Knight 2', 'nizki B', 'B', 5.2, 54, 3, 1.25, 1.1, .65, 1.05, 'Živahno, dobra finesa.'],
     ['beat', 'Phi Beat', 'srednji B', 'B', 5.31, 56, 3, 1.5, 1.35, .8, 1, 'Natančno in uravnoteženo, med nizkim in visokim B.'],
-    ['mentor', 'Nova Mentor 7', 'visoki B', 'B', 5.5, 66, 3, 2.1, 1.75, 1.2, 1, 'Učinkovito, stabilno na speedu.'],
+    ['mentor', 'Nova Mentor 7', 'visoki B', 'B', 5.5, 66, 3, 2.1, 1.75, 1.2, 1, 'Učinkovito, stabilno na pospeševalniku.'],
     ['iota', 'Advance Iota DLS', 'visoki B', 'B', 5.6, 59, 3, 1.9, 1.7, 1.4, 1, 'Udobno za dolge prelete.'],
     ['rook', 'Triple Seven Rook 4', 'visoki B', 'B', 5.75, 61, 3, 1.95, 1.85, .55, 1, 'Igrivo, hitro v zavoj.'],
     ['rush', 'Ozone Rush 6', 'visoki B', 'B', 5.7, 62, 3, 2.2, 2, 1, 1, 'Hitro, odlična finesa.'],
@@ -127,7 +127,7 @@
     ['exoceat', 'Ozone Exoceat', 'tekmovalni', 9.5, .21, .84, 1.25, [10.5, 13, 9.5], .86, 1.06, 1, .9, .03, 'Težak in umirjen, za hitro letenje.'],
     ['genierace5', 'Gin Genie Race 5', 'tekmovalni', 7.7, .19, .9, 1.1, [10, 13.5, 9.5], .82, 1, 1, 1.08, .03, 'Hiter, za tekme in CCC padala.'],
     ['sublite', 'Ozone Sublite', 'tekmovalni', 1.55, .15, .92, 1, [9.3, 13.5, 9.5], .76, .85, 2, 1.25, .1, 'Skoraj kot Submarine, a precej lažji.'],
-    ['submarine', 'Ozone Submarine', 'tekmovalni', 8.2, .14, .82, 1.15, [10, 15, 12], .7, .95, 2, 1.9, .12, 'Najmanjši upor, za izkušene.']
+    ['submarine', 'Ozone Submarine', 'tekmovalni', 8.2, .14, .82, 1.15, [10, 15, 12], .7, .95, 2, 1.55, .12, 'Najmanjši upor, za izkušene.']
   ]) SEDEZI[k] = { k, ime, sk, kg, cds, tel, dus, I, zas, sci, vreca, rep, prazen, opis, poln: 1 };
   let H = SEDEZI.genielite3; const setSedez = k => { H = SEDEZI[k] || SEDEZI.genielite3; H.poln = 1; }, masa = () => P.pilotMass + H.kg - 4.8;
 

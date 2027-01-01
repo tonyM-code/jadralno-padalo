@@ -3,6 +3,7 @@ const JEZIK = (() => {
   const T = `Pomlad|Spring
 Izpitna vprašanja|Exam questions
 Kaj je novega|What's new
+Toni Mlakar na Instagramu|Toni Mlakar on Instagram
 Pozdrav s Triglava|Greetings from Triglav
 Z Orlovih glav nad Aljažev stolp, 14 km.|From Orlove Glave to Aljaž Tower, 14 km.
 prelet stolpa, pristanek ob koči|pass the tower, land by the hut
@@ -109,7 +110,7 @@ Jadralno|Para
 padalstvo|gliding
 Slovenija|Slovenia
 Avtor:|Author:
-Verzija: 1.1|Version: 1.1
+Verzija: 1.2|Version: 1.2
 Nova igra|New game
 Nastavitve|Settings
 Knjiga letov|Logbook
@@ -183,7 +184,7 @@ Sunki pred nevihto|Gust front
 Leti stran od oblaka in zbijaj višino|Fly away from the cloud and lose height
 Drži noge spodaj in krilo proti vetru|Keep your legs down and the wing into wind
 V nevihti si|You are in the storm
-Ušesa in speed, ven izpod oblaka|Big ears and speed bar, out from under the cloud
+Ušesa in pospeševalnik, ven izpod oblaka|Big ears and speed bar, out from under the cloud
 Nevihta je odšla|The storm has passed
 Zrak je hladen, stebri so šibki|The air is cool, thermals are weak
 Oblak te vleče vase!|The cloud is sucking you in!
@@ -250,7 +251,7 @@ na tleh stopi pod krilo, v zraku prenos teže|on the ground step under the wing,
 Komande|Brakes
 leva in desna zavora, kratki potegi odpirajo zaprto konico|left and right brake, short pumps reopen a collapsed tip
 obe zavori: ujame padalo, ko skoči naprej. Če držiš predolgo, sledi zlom|both brakes: catch a surge, hold too long and the wing stalls
-speed v zraku|speed bar in the air
+pospeševalnik v zraku|speed bar in the air
 spirala v levo,|spiral to the left,
 v desno|to the right
 zraven zavore: hitro do konca, z eno zavoro gre v negativno|with a brake: fast and full, one brake alone enters a spin
@@ -258,13 +259,13 @@ Igralni plošček|Gamepad
 leva in desna zavora, čim globlje pritisneš, tem bolj zavira|left and right brake, the deeper you press, the more it brakes
 leva palica|left stick
 prenos teže, desna palica obrača pogled|weight shift, the right stick turns the view
-teci in speed, ušesa, B-stall|run and speed bar, big ears, B-stall
+teci in pospeševalnik, ušesa, B-stall|run and speed bar, big ears, B-stall
 pogled, premor|view, pause
 rezerva: pritisni obe palici hkrati|reserve: press both sticks at once
 Ostalo|Other
 pogled, zemljevid|view, map
 pokaži veter, pokaži stebre|show wind, show thermals
-ušesa, globoka ušesa (samo s speedom), B-stall|big ears, deep ears (only with speed bar), B-stall
+ušesa, globoka ušesa (samo s pospeševalnikom), B-stall|big ears, deep ears (only with speed bar), B-stall
 zapiranja, samo v vajah nad jezerom in akru|collapses, only in the lake exercises and acro
 počasi, trikrat hitreje|slow motion, three times faster
 premor|pause
@@ -298,6 +299,8 @@ Jadransko morje|Adriatic Sea
 Bosna in Hercegovina|Bosnia and Herzegovina
 Zemljevid Slovenije|Map of Slovenia
 Izberi regijo|Choose a region
+Izberi prizorišče|Choose a venue
+Klikni prizorišče.|Click a venue.
 Klikni vzletišče. Zelena so tista, kjer si že letel.|Click a launch site. Green ones are where you have already flown.
 Tu si že letel|You have flown here
 Povleci in obrni pokrajino.|Drag to turn the landscape.
@@ -393,8 +396,8 @@ Daljša črta je hitrejši veter. Oranžna gre gor, modra dol, vijugasta je turb
 Ušesa ostanejo notri|The ears stay in
 Cukaj obe zavori: kratko povleci in spusti|Pump both brakes: short pull and release
 Cukaj ↓: kratko potegni in spusti|Pump ↓: short pull and release
-Drži Speed, brez njega gre krilo v prevlečen let|Hold Speed, without it the wing enters a deep stall
-Drži speed ↑, brez njega gre krilo v prevlečen let|Hold speed ↑, without it the wing enters a deep stall
+Drži Pospeševalnik, brez njega gre krilo v prevlečen let|Hold the speed bar, without it the wing enters a deep stall
+Drži pospeševalnik ↑, brez njega gre krilo v prevlečen let|Hold the speed bar ↑, without it the wing enters a deep stall
 Stebri so vidni|Thermals are visible
 Trenutno ni stebrov|No thermals right now
 Široki so nad sončnimi polji. Ob robu gozda se trgajo kratki mehurji.|Wide ones form over sunny fields. Short bubbles break off at the forest edge.
@@ -408,7 +411,7 @@ Globoka ušesa tu niso na voljo|Deep ears are not available here
 V meniju izberi Šola in Vaje nad jezerom ali Akro|In the menu choose School, then Lake exercises or Acro
 Vadiš jih nad jezerom, v akru in pri prostem letenju|Practise them over the lake, in acro and in free flight
 Plošček je priklopljen|Gamepad connected
-LT in RT sta zavori, leva palica telo, A teče in pohodi speed|LT and RT are brakes, left stick is the body, A runs and pushes the speed bar
+LT in RT sta zavori, leva palica telo, A teče in pohodi pospeševalnik|LT and RT are brakes, left stick is the body, A runs and pushes the speed bar
 Nagni telefon|Tilt the phone
 Levo ali desno preneseš težo in zaviješ|Left or right shifts your weight and turns
 Akro|Acro
@@ -693,7 +696,7 @@ balončkov še {}|{} balloons left
 Proslava je pri spomeniku|The celebration is at the monument
 Spomenik|Monument
 Začni nastop|Start your run
-22 zabavnih izzivov po Sloveniji.|22 fun tasks around Slovenia.
+27 zabavnih izzivov po Sloveniji.|27 fun tasks around Slovenia.
 Postani Krokar|Become a Raven
 Z Dražgoške gore na vrh Ratitovca.|From Dražgoška gora to the top of Ratitovec.
 Vzleti z Dražgoške gore, preleti 7 km in pristani na vrhu Ratitovca, 500 m višje od štarta. Tam zgoraj so krokarji doma.|Take off from Dražgoška gora, fly 7 km and land on top of Ratitovec, 500 m above launch. Ravens are at home up there.
@@ -983,7 +986,7 @@ Višino izgubi z osmicami pred tarčo, ne nad njo.|Lose height with figure eight
 Zadnji metri|The last metres
 Z zavorama uravnavaš, kje se dotakneš tal.|Use the brakes to adjust where you touch down.
 XC tekma|XC contest
-Dolg prelet, okoli 37 km. Devet tekmovalcev leti isto progo kot ti.|A long flight of about 37 km. Nine pilots fly the same course as you.
+Dolg prelet, okoli 37 km. Štirinajst tekmovalcev leti isto progo kot ti.|A long flight of about 37 km. Fourteen pilots fly the same course as you.
 Med dolgim letom si pomagaj s tipko H, ki čas pospeši trikrat.|On the long flight the H key speeds up time three times.
 Med dolgim letom si pomagaj z gumbom Hitro 3×.|On the long flight use the Fast 3× button.
 Proga|Course
@@ -991,10 +994,10 @@ Preleti Ratitovec, pristani in se vpiši na Bevkovem vrhu, končaj v Hotavljah.|
 Naberi višino|Gain height
 Kroži v stebru pod oblakom, da pridobiš višino.|Circle in the thermal under the cloud to gain height.
 Med stebri|Between thermals
-S speedom letiš hitreje, a hitreje tudi padaš.|With speed bar you fly faster, but you also sink faster.
+S pospeševalnikom letiš hitreje, a hitreje tudi padaš.|With speed bar you fly faster, but you also sink faster.
 Na njem vidiš progo in naslednjo točko.|It shows the course and the next turnpoint.
 Looping|Looping
-Speed|Speed
+Pospeševalnik|Speed bar
 Splav je pred tabo|The raft is ahead of you
 Do njega je {} m. Liki pod {} m ne štejejo|It is {} m away. Tricks below {} m do not count
 Finale|Final approach
@@ -1124,6 +1127,16 @@ Za vaje je to v redu, čoln je že na poti.|That is fine for training, the boat 
 Na drevesu|In a tree
 Krilo je ostalo v krošnji. Naslednjič poišči travnik.|The wing is stuck in the treetop. Look for a meadow next time.
 Razbil si se|You crashed
+Zaletel si se|You hit a building
+Na strehi|On the roof
+Zadel si {} s {} km/h. Ob stavbah pusti dovolj prostora in zavij prej.|You hit {} at {} km/h. Leave plenty of room around buildings and turn earlier.
+Streha ni pristajališče. Zadel si {} s {} km/h in zdrsnil.|A roof is not a landing field. You hit {} at {} km/h and slid off.
+cerkev|the church
+zvonik|the bell tower
+hišo|a house
+kapelico|the chapel
+Krilo je zadelo stavbo|Your wing hit a building
+Podira se, drži smer stran od zidu|It is collapsing, steer away from the wall
 Vrvice so se razbremenile, ko je bilo krilo pod tabo, in padel si vanj. Takrat pomaga samo še takojšnja rezerva.|The lines went slack while the wing was below you, and you fell into it. Only an immediate reserve helps then.
 V tla si udaril s {} m/s. Mehak pristanek je pod 2,2 m/s.|You hit the ground at {} m/s. A soft landing is below 2.2 m/s.
 Po tleh si imel {} km/h. Pristajaj proti vetru in zavri tik nad tlemi.|Your ground speed was {} km/h. Land into the wind and flare just above the ground.
@@ -1236,14 +1249,14 @@ Popusti zavoro|Release the brake
 Toneš navpično. Za izhod še enkrat B-stall|You sink vertically. B-stall again to exit
 Toneš navpično. Za izhod še enkrat 6|You sink vertically. Press 6 again to exit
 Prevlečen let|Deep stall
-Pohodi Speed, da krilo spet poleti|Push Speed to get the wing flying again
-Pohodi speed ↑, da krilo spet poleti|Push speed ↑ to get the wing flying again
+Pohodi Pospeševalnik, da krilo spet poleti|Push the speed bar to get the wing flying again
+Pohodi pospeševalnik ↑, da krilo spet poleti|Push the speed bar ↑ to get the wing flying again
 Spirala|Spiral dive
 Za izhod počasi popusti zavoro|Release the brake slowly to exit
 Za izhod spusti obe tipki, nato na kratko ↓|To exit release both keys, then tap ↓
 v rotorju|in rotor
 na robu stebra|at the thermal edge
-na speedu|on speed bar
+na pospeševalniku|on speed bar
 Krog v obe smeri|Full turn both ways
 ← poln krog, nato → poln krog|← full circle, then → full circle
 4, počakaj 3 s, spet 4 in cukaj ↓|4, wait 3 s, 4 again and pump ↓
@@ -1373,7 +1386,7 @@ Starine|Retro
 Eno prvih pravih jadralnih padal. Težko ga dvigneš, potem pa bolj pada, kot leti.|One of the first true paragliders. Hard to inflate, then it falls more than it flies.
 Teci na vso moč in ne zaviraj, krilo se dviga počasi|Run flat out and keep off the brakes, the wing rises slowly
 letnik {}, {} celic, vitkost {}|from {}, {} cells, aspect ratio {}
-Speeda še ni|No speed bar yet
+Pospeševalnika še ni|No speed bar yet
 To padalo je starejše od njega|This wing is older than that
 Varno in zabavno, prijetno v termiki.|Safe and fun, a pleasure in thermals.
 Lahko, hiter vzlet.|Light, quick to launch.
@@ -1389,7 +1402,7 @@ Uravnoteženo, brez presenečenj.|Balanced, no surprises.
 Udobno, gladko v termiki.|Comfortable, smooth in thermals.
 Vsestransko, okretno.|Versatile and agile.
 Živahno, dobra finesa.|Lively, good glide.
-Učinkovito, stabilno na speedu.|Efficient, stable on speed bar.
+Učinkovito, stabilno na pospeševalniku.|Efficient, stable on speed bar.
 Udobno za dolge prelete.|Comfortable on long XC flights.
 Igrivo, hitro v zavoj.|Playful, quick into turns.
 Hitro, odlična finesa.|Fast, excellent glide.
@@ -1453,7 +1466,49 @@ Z|W
 SV|NE
 JV|SE
 JZ|SW
-SZ|NW`;
+SZ|NW
+pospeševalnik {} %|speed bar {} %
+Tu so že leteli|Who has flown here
+Leti z duhom|Fly with the ghost
+Vsi piloti|All pilots
+Ime pilota|Pilot name
+Objavi moje lete|Share my flights
+Kako ti je ime?|What's your name?
+Napiši ime, ki ga bodo videli drugi igralci. Lahko uporabiš vzdevek. Če pustiš prazno, boš Pilot.|Enter the name other players will see. You can use a nickname. Leave it empty and you'll be Pilot.
+Ime ali vzdevek|Name or nickname
+Naprej|Continue
+Shrani|Save
+Izberi drugo ime.|Choose another name.
+Duh leti s tabo.|The ghost flies with you.
+Te poti ni bilo mogoče naložiti.|This track could not be loaded.
+Nalagam pot …|Loading track …
+Nalagam lete …|Loading flights …
+Izberi, s čigavim duhom letiš.|Choose whose ghost to fly with.
+Skupni leti niso dosegljivi.|Shared flights are unavailable.
+Skupni leti niso dosegljivi. Poskusi še enkrat čez nekaj časa.|Shared flights are unavailable. Try again a little later.
+Še nihče. Bodi prvi!|No one yet. Be the first!
+Tu bodo leti vseh pilotov. Poleti prvi!|Flights of all pilots will appear here. Be the first to fly!
+Duh: {}|Ghost: {}
+Tvoj duh|Your ghost
+Leti po isti poti kot takrat|Flying the same path as back then
+Da|Yes
+Ne|No
+Najboljši ta teden|Best this week
+Zmagovalci prejšnjega tedna|Last week's winners
+Prejšnji teden:|Last week:
+Ta teden še ni rezultatov.|No results yet this week.
+Zadnji dan|Last day
+Še 2 dneva|2 days left
+Še {} dni|{} days left
+Tekme|Contests
+Skupni rezultati niso dosegljivi.|Shared results are unavailable.
+Tu bodo rezultati tekem. Poleti prvi!|Contest results will appear here. Be the first to fly!
+Ta teden si med igralci {}. od {}.|This week you are no. {} of {} players.
+Tvoj najboljši rezultat ta teden ostaja {}, {}. mesto.|Your best result this week is still {}, place {}.
+Pika tekma, {}, iz zraka|Accuracy contest, {}, from the air
+Pika tekma, {}, z gore|Accuracy contest, {}, from the hill
+Akro tekma, {}|Acro contest, {}
+{} točk|{} points`;
   const E = new Map(), R = [], esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const l of T.split('\n')) { const i = l.indexOf('|'), a = l.slice(0, i), b = l.slice(i + 1); if (!a.includes('{}')) E.set(a, b); else R.push([new RegExp('^' + a.split('{}').map(esc).join('(.+?)') + '$'), b, a.length]); }
   R.sort((a, b) => b[2] - a[2]);
