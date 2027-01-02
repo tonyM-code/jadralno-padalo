@@ -110,7 +110,7 @@ Jadralno|Para
 padalstvo|gliding
 Slovenija|Slovenia
 Avtor:|Author:
-Verzija: 1.4|Version: 1.4
+Verzija: 1.41|Version: 1.41
 Nova igra|New game
 Nastavitve|Settings
 Knjiga letov|Logbook

@@ -6,9 +6,16 @@ Kako dodaš novo (kopiraj spodnji vzorec nad zadnjo posodobitev):
   ## je podnaslov, vsaka novost pa se začne s pomišljajem -
   Za znakom | je angleški prevod. Če ga ni, se tudi v angleščini pokaže slovensko besedilo.
 
-# Verzija 1.4 | Version 1.4
+# Verzija 1.41 - večji zemljevidi | Version 1.41 - bigger maps
 datum: 2. januar 2027 | 2 January 2027
-vrsta: V pripravi | In progress
+vrsta: Popravek | Fix
+- Krvavec: v prostem letenju ima zdaj isto veliko območje kot Ambrož, Potoška gora, Zaplata, Sv. Lovrenc in Kriška gora. S Krvavca lahko letiš vse do Kriške gore in nazaj. | Krvavec: in free flight it now has the same large area as Ambrož, Potoška gora, Zaplata, Sv. Lovrenc and Kriška gora. You can fly from Krvavec all the way to Kriška gora and back.
+- Koča, kapela, oddajnik in smučišče na Krvavcu so zdaj vidni tudi, če priletiš z drugih štartov. | The hut, chapel, transmitter and ski resort on Krvavec are now there when you fly in from the other launches too.
+- Kobala: zemljevid je v prostem letenju večji, 16 krat 31 km. Na zahodu sega do Krna, Drežnice in Kobarida, na severu do Vogla, Rodice in Črne prsti, na vzhodu do Porezna in po Baški grapi. | Kobala: the free flight map is bigger, 16 by 31 km. It reaches Krn, Drežnica and Kobarid in the west, Vogel, Rodica and Črna prst in the north, and Porezen and the Bača valley in the east.
+
+# Verzija 1.4 - nove XC tekme in vreme tedna | Version 1.4 - new XC contests and weather of the week
+datum: 2. januar 2027 | 2 January 2027
+vrsta: Posodobitev | Update
 
 - Po pristanku vidiš najdaljše tri lete tega meseca s tega vzletišča, na tekmah pa najboljše tri tega tedna. | After landing you see the three longest flights this month from this launch, and in contests the top three of the week.
 - Blejski grad: po dvoriščih se sprehajajo obiskovalci in vitezi, ki te gledajo in ti po pristanku ploskajo. Pri nalogi Grajska malica piha zdaj zahodnik, zato grad najprej preletiš z vetrom v hrbet in pristaneš proti vetru. | Bled Castle: visitors and knights stroll around the courtyards, watch you and applaud when you land. In the Castle snack mission the wind now blows from the west, so you fly past the castle with a tailwind first and land into the wind.
