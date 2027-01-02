@@ -95,9 +95,9 @@ const UVOD = (() => {
       ['vreca', [], '', 'Poglej veter', 'Prileti proti vetru, da si pri tleh počasnejši.'],
       ['visoko', ['←', '→'], 'Ena zavora', 'Previsoko?', 'Višino izgubi z osmicami pred tarčo, ne nad njo.'],
       ['dotik', ['↓'], 'Obe zavori', 'Zadnji metri', 'Z zavorama uravnavaš, kje se dotakneš tal.']] },
-    xc: { n: 'XC tekma', p: 'Dolg prelet, okoli 37 km. Štirinajst tekmovalcev leti isto progo kot ti.', d: 'Med dolgim letom si pomagaj s tipko H, ki čas pospeši trikrat.', t2: 'Med dolgim letom si pomagaj z gumbom Hitro 3×.', g: 'Začni tekmo', k: [
-      ['proga', [], '', 'Proga', 'Preleti Ratitovec, pristani in se vpiši na Bevkovem vrhu, končaj v Hotavljah.'],
-      ['steber', ['E'], 'Stebri', 'Naberi višino', 'Kroži v stebru pod oblakom, da pridobiš višino.'],
+    xc: { n: 'XC tekma', p: 'Dolg prelet, od 35 do 42 km. Štirinajst tekmovalcev leti isto progo kot ti.', d: 'Med dolgim letom si pomagaj s tipko H, ki čas pospeši trikrat.', t2: 'Med dolgim letom si pomagaj z gumbom Hitro 3×.', g: 'Začni tekmo', k: [
+      ['proga', [], '', 'Proga', 'Točke preleti po vrsti. Kam moraš, kaže zgornja puščica, kaj moraš tam, pa seznam nalog.'],
+      ['steber', ['←', '→'], 'Ena zavora', 'Naberi višino', 'Kroži v stebru pod oblakom, da pridobiš višino.'],
       ['speed', ['↑'], 'Pospeševalnik', 'Med stebri', 'S pospeševalnikom letiš hitreje, a hitreje tudi padaš.'],
       ['zemlj', ['Z'], 'Zemljevid', 'Zemljevid', 'Na njem vidiš progo in naslednjo točko.']] }
   };

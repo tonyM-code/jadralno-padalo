@@ -6,6 +6,19 @@ Kako dodaš novo (kopiraj spodnji vzorec nad zadnjo posodobitev):
   ## je podnaslov, vsaka novost pa se začne s pomišljajem -
   Za znakom | je angleški prevod. Če ga ni, se tudi v angleščini pokaže slovensko besedilo.
 
+# Verzija 1.4 | Version 1.4
+datum: 2. januar 2027 | 2 January 2027
+vrsta: V pripravi | In progress
+
+- Po pristanku vidiš najdaljše tri lete tega meseca s tega vzletišča, na tekmah pa najboljše tri tega tedna. | After landing you see the three longest flights this month from this launch, and in contests the top three of the week.
+- Blejski grad: po dvoriščih se sprehajajo obiskovalci in vitezi, ki te gledajo in ti po pristanku ploskajo. Pri nalogi Grajska malica piha zdaj zahodnik, zato grad najprej preletiš z vetrom v hrbet in pristaneš proti vetru. | Bled Castle: visitors and knights stroll around the courtyards, watch you and applaud when you land. In the Castle snack mission the wind now blows from the west, so you fly past the castle with a tailwind first and land into the wind.
+- Vreme tedna: na XC, pika in akro tekmah so letni čas, termika, veter, sunki, oblaki in vidljivost za vse enaki in jih ne moreš spreminjati. V ponedeljek se sami zamenjajo, skupaj z lestvico. | Weather of the week: in the XC, accuracy and acro contests the season, thermals, wind, gusts, clouds and visibility are the same for everyone and cannot be changed. They switch on Monday, together with the ranking.
+- Knjiga letov, Tekme: klik na pilota pokaže zemljevid in višino njegovega leta. Tekmi se pridružiš z zelenim gumbom. | Flight book, Contests: clicking a pilot shows the map and height of their flight. Use the green button to join the contest.
+- Dve novi XC tekmi. Vipavska dolina: z Lijaka po robu do Kovka, kjer pristaneš, se vpišeš v knjigo in spet vzletiš, nato čez Čaven v Livešče, 41 km. Julijske Alpe: z Vogla v krog okoli Triglava, čez Galetovec na Bled, 36 km. | Two new XC contests. Vipava Valley: from Lijak along the ridge to Kovk, where you land, sign the log and launch again, then over Čaven to Livešče, 41 km. Julian Alps: from Vogel into the circle around Triglav, over Galetovec to Bled, 36 km.
+- XC progo izbereš na zemljevidu Slovenije ali s puščicama. Vsaka ima svojo tedensko lestvico. | Pick the XC course on the map of Slovenia or with the arrows. Each has its own weekly ranking.
+- Na XC, pika in akro tekmi ne moreš več vklopiti prikaza vetra in stebrov, tako kot v nalogah. Tako imajo na lestvici vsi enake pogoje. | In the XC, spot landing and acro contests you can no longer turn on the wind and thermal display, just like in the missions. This makes the ranking fair for everyone.
+- V opisih padal in sedežev zdaj piše hike & fly. | Wing and harness descriptions now say hike & fly.
+
 # Verzija 1.3 - gola drevesa in bolj resnične naloge | Version 1.3 - bare trees and more realistic missions
 datum: 1. januar 2027 | 1 January 2027
 vrsta: Posodobitev | Update

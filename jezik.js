@@ -110,7 +110,7 @@ Jadralno|Para
 padalstvo|gliding
 Slovenija|Slovenia
 Avtor:|Author:
-Verzija: 1.3|Version: 1.3
+Verzija: 1.4|Version: 1.4
 Nova igra|New game
 Nastavitve|Settings
 Knjiga letov|Logbook
@@ -797,7 +797,7 @@ Osem obročev po vrsti, čas teče od vzleta. Vsak zgrešen obroč doda 20 sekun
 Skozi obroč|Through the ring
 Naslednji obroč je oranžen. Puščica na instrumentu kaže proti njemu.|The next ring is orange. The arrow on the instrument points to it.
 Grajska malica|Castle snack
-Pristani na spodnjem dvorišču Blejskega gradu. Začneš v zraku nad jezerom.|Land in the lower courtyard of Bled Castle. You start in the air above the lake.
+Začneš nad jezerom in letiš z vetrom v hrbet. Preleti grad, obrni proti vetru in čez nizko obzidje pristani na dvorišču.|You start above the lake with the wind behind you. Fly past the castle, turn into the wind and land in the courtyard over the low wall.
 Dvorišče|Courtyard
 Krave na begu|Runaway cows
 Pet krav nad Dražgošami je ušlo iz ograde. Leti nizko nad njimi, da stečejo nazaj, in pristani.|Five cows above Dražgoše have escaped. Fly low over them so they run back, then land.
@@ -1390,9 +1390,9 @@ Pospeševalnika še ni|No speed bar yet
 To padalo je starejše od njega|This wing is older than that
 Varno in zabavno, prijetno v termiki.|Safe and fun, a pleasure in thermals.
 Lahko, hiter vzlet.|Light, quick to launch.
-Lahko in preprosto, za hribe.|Light and easy, for the hills.
+Lahko in preprosto, za hike & fly.|Light and easy, for hike & fly.
 Še manjše in hitrejše, za izkušene akrobate.|Even smaller and faster, for experienced acro pilots.
-Ultralahko, za hribe in let.|Ultralight, for hike and fly.
+Ultralahko, za hike & fly.|Ultralight, for hike & fly.
 Hiter trilinijec, za izkušene.|Fast three-liner, for experts.
 Umirjeno, natančne komande.|Calm, precise brakes.
 Počasno, močno dušeno.|Slow, heavily damped.
@@ -1410,7 +1410,7 @@ Zmogljivo, neposreden odziv.|Powerful, direct response.
 Lahko, najzahtevnejši B.|Light, the most demanding B.
 Najlažji vstop v C.|The easiest way into class C.
 Dostopen dvolinijec.|An accessible two-liner.
-Ultralahko, za hribe in dolge prelete.|Ultralight, for hiking and long flights.
+Ultralahko, za hike & fly in dolge prelete.|Ultralight, for hike & fly and long flights.
 Igrivo, neposredno.|Playful and direct.
 Hitro, gladko, blizu D.|Fast, smooth, close to D.
 Lahko in ostro, za izkušene.|Light and sharp, for experts.
@@ -1422,14 +1422,14 @@ Mehke komande, veliko odpusti.|Light brakes, very forgiving.
 Hitro in polno energije, lepo povezuje like.|Fast and full of energy, links tricks smoothly.
 Majhno in divje, narejeno za looping.|Small and wild, made for looping.
 Najlažji, brez zaščite, zelo živ.|The lightest, no protection, very lively.
-Za hribe in let: lahek in okreten.|For hike and fly: light and agile.
+Za hike & fly: lahek in okreten.|For hike & fly: light and agile.
 Šolski in vsestranski, z zračno blazino.|School and all-round, with an airbag.
 Vsestranski, težo dobro prenaša v zavoj.|All-round, weight shift turns it well.
 Udoben, stabilen, najboljša zaščita.|Comfortable, stable, best protection.
-Dober prvi zaprti sedež, tudi za hribe.|A good first pod harness, also for hiking.
+Dober prvi zaprti sedež, tudi za hike & fly.|A good first pod harness, also for hike & fly.
 Lahek, za prelete.|Light, for XC.
 Uravnotežen in natančen.|Balanced and precise.
-Zelo lahek, za hribe in prelete.|Very light, for hiking and cross country.
+Zelo lahek, za hike & fly in prelete.|Very light, for hike & fly and cross country.
 Udoben in stabilen, za dolge prelete.|Comfortable and stable, for long XC flights.
 Težak in umirjen, za hitro letenje.|Heavy and calm, for fast flying.
 Hiter, za tekme in CCC padala.|Fast, for races and CCC wings.
@@ -1532,8 +1532,8 @@ Ta mesec še ni letov. Poleti prvi!|No flights this month yet. Be the first!
 Krvavec|Krvavec
 Štart je na travniku desno od kapele, proti jugu. Za tabo so koča, oddajnik in smučišče. Preleti Ambrož in pristani na Gradu.|Launch is on the meadow to the right of the chapel, facing south. Behind you are the hut, the transmitter tower and the ski resort. Fly over Ambrož and land at Grad.
 Tvoji leti|Your flights
-Lahko in zmogljivo, mirno v nagibu. Za prelete in hribe.|Light and high performing, calm in pitch. For cross-country and mountains.
-Lahek dvolinijec, okreten in igriv. Delta za v hribe.|Light two-liner, agile and playful. A Delta for the mountains.
+Lahko in zmogljivo, mirno v nagibu. Za prelete in hike & fly.|Light and high performing, calm in pitch. For cross-country and hike & fly.
+Lahek dvolinijec, okreten in igriv. Delta za hike & fly.|Light two-liner, agile and playful. A Delta for hike & fly.
 Pridruži se|Join
 Bodi prvi|Be the first
 Klikni pilota in leti z njegovim duhom.|Click a pilot to fly with their ghost.
@@ -1548,7 +1548,44 @@ spomenik|the monument
 postajo žičnice|the lift station
 hotel|the hotel
 restavracijo|the restaurant
-oddajnik|the transmitter tower`;
+oddajnik|the transmitter tower
+XC Vipavska dolina|XC Vipava Valley
+Vipavska dolina|Vipava Valley
+XC Julijske Alpe|XC Julian Alps
+Z Lijaka po robu do Kovka, kjer pristaneš, se vpišeš in spet vzletiš. Nazaj čez Čaven, cilj je v Livešču.|From Lijak along the ridge to Kovk, where you land, sign the log and launch again. Back over Čaven, goal is in Livešče.
+Z Vogla v krog okoli Triglava, čez Pokljuko do Galetovca, cilj je na Bledu.|From Vogel into the circle around Triglav, across Pokljuka to Galetovec, goal is in Bled.
+Dolg prelet od točke do točke. Izbiraš med tremi progami, dolge so od 35 do 42 km.|A long flight from point to point. Choose from three courses, 35 to 42 km long.
+krog 1,5 km|1.5 km circle
+prileti v krog okoli vrha|fly into the circle around the summit
+{}, štart|{}, launch
+{}, preleti|{}, fly over
+{}, krog 1,5 km|{}, 1.5 km circle
+{}, cilj|{}, goal
+{} je dosežen|{} reached
+zdaj v cilj: {}|now to goal: {}
+{}, prvi: {}|{}, first: {}
+Priletel si v cilj|You made it to goal
+Do cilja je zmanjkalo malo višine.|You were a little short of height for goal.
+Dolg prelet, od 35 do 42 km. Štirinajst tekmovalcev leti isto progo kot ti.|A long flight, 35 to 42 km. Fourteen rivals fly the same course as you.
+Točke preleti po vrsti. Kam moraš, kaže zgornja puščica, kaj moraš tam, pa seznam nalog.|Take the points in order. The arrow on top shows where to go, the task list shows what to do there.
+Vreme tedna|Weather of the week
+Za vse pilote je enako. V ponedeljek se zamenja.|It is the same for every pilot. It changes on Monday.
+brez sunkov|no gusts
+šibki sunki|light gusts
+zmerni sunki|moderate gusts
+močni sunki|strong gusts
+običajna vidljivost|normal visibility
+Klikni pilota in poglej njegov let.|Click a pilot to see their flight.
+Vse tekme|All contests
+Mesto|Place
+Padalo|Wing
+Poti tega leta ni mogoče naložiti.|This flight's track could not be loaded.
+Prvi si na Kovku!|You are the first on Kovk!
+vzlet in let čez Čaven v cilj|launch and fly over Čaven to goal
+Zdaj nazaj po robu do Čavna|Now back along the ridge to Čaven
+Pristani na travniku pri vpisni knjigi|Land on the meadow by the log book
+Kovk, 861 m|Kovk, 861 m
+Najdaljši leti ta mesec|Longest flights this month`;
   const E = new Map(), R = [], esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const l of T.split('\n')) { const i = l.indexOf('|'), a = l.slice(0, i), b = l.slice(i + 1); if (!a.includes('{}')) E.set(a, b); else R.push([new RegExp('^' + a.split('{}').map(esc).join('(.+?)') + '$'), b, a.length]); }
   R.sort((a, b) => b[2] - a[2]);
