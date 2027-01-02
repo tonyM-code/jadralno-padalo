@@ -6,6 +6,28 @@ Kako dodaš novo (kopiraj spodnji vzorec nad zadnjo posodobitev):
   ## je podnaslov, vsaka novost pa se začne s pomišljajem -
   Za znakom | je angleški prevod. Če ga ni, se tudi v angleščini pokaže slovensko besedilo.
 
+# Verzija 1.3 - gola drevesa in bolj resnične naloge | Version 1.3 - bare trees and more realistic missions
+datum: 1. januar 2027 | 1 January 2027
+vrsta: Posodobitev | Update
+
+- Stavbe so trdne: v hiše, koče, cerkve, kozolce, Blejski grad in oddajnik se lahko zaletiš. | Buildings are solid: you can crash into houses, huts, churches, hayracks, Bled Castle and the transmitter tower.
+- Drugi padalci se ti umaknejo v svojo desno, če letite drug proti drugemu. Če se ne umakneš tudi ti, se lahko še vedno zaletita. | Other pilots turn to their right when you fly head-on towards each other. If you do not give way too, you can still collide.
+- Če vremena ne izbereš sam, pihajo blagi sunki. | If you do not pick the weather yourself, there are light gusts.
+- Nov štart Krvavec: vzletiš na travniku ob kapeli in letiš čez Ambrož na Grad. Nad štartom so Dom na Krvavcu, kapela Marije Snežne, oddajnik in smučišče. | New site Krvavec: launch from the meadow by the chapel and fly over Ambrož to Grad. Above the launch are the Krvavec hut, the chapel of Our Lady of the Snows, the transmitter tower and the ski resort.
+- Spomladi, poleti in jeseni so na Krvavcu pohodniki: hodijo po poteh, stojijo na vrhovih in sedijo na terasi koče. | In spring, summer and autumn there are hikers on Krvavec: they walk the trails, stand on the summits and sit on the hut terrace.
+- Teren na Krvavcu je podrobnejši tudi, ko letiš z Ambroža. | The terrain on Krvavec is more detailed when you fly from Ambrož too.
+- Novi padali: Niviuk Ikuma 3 P in Ozone Alpina 5. | New wings: Niviuk Ikuma 3 P and Ozone Alpina 5.
+- Iz knjige letov se pridružiš tekmi: klikni Pridruži se ali pilota na lestvici, z njegovim duhom. | Join a contest from the flight book: press Join, or click a pilot in the ranking to fly with their ghost.
+- V knjigi letov so rekordi zdaj v zavihku Tvoji leti. | In the flight book the records are now inside the Your flights tab.
+- Knjiga letov ima pri vseh pilotih lestvico: 10 najdaljših preletov tega meseca, prvi trije dobijo medaljo. | The flight book has a ranking for all pilots: the 10 longest flights of this month, with medals for the first three.
+- Knjiga letov na telefonu: graf višine je nižji, seznam letov pa daljši. Ležeče je seznam ob zemljevidu. | Flight book on the phone: a lower altitude graph and a longer list of flights. In landscape the list is beside the map.
+- V nastavitvah izbereš, kaj vidiš med letom: vario, zgornje gumbe, prikaz krila in zavor, ušesa in rezervo lahko skriješ. Tipka U skrije ali pokaže vse. | In the settings you choose what you see in flight: you can hide the vario, the top buttons, the wing and brake display, big ears and the reserve. Key U hides or shows everything.
+- Prikaz med letom je lahko manjši ali večji. | The flight display can be smaller or larger.
+- Pozimi so listnata drevesa, grmi in vinogradi brez listov, vidijo se deblo, veje in tanke vejice. | In winter the deciduous trees, bushes and vineyards have no leaves; you see the trunk, branches and fine twigs.
+- Pri nalogah ne moreš več vklopiti prikaza vetra in stebrov. Steber moraš najti sam: glej oblake, ptice in vario. | In missions you can no longer switch on the wind and thermal display. Find the thermals yourself: watch the clouds, birds and vario.
+- Jelovica je gozd: planota nad Dražgoško goro, Dražgošami in severno od Ratitovca ni več travnik. | Jelovica is forest: the plateau above Dražgoška gora and Dražgoše and north of Ratitovec is no longer meadow.
+- Naloga Postani Krokar: pristaneš na travniku pred kočo na Ratitovcu. | Become a Raven mission: you now land on the meadow in front of the hut on Ratitovec.
+
 # Verzija 1.2 - nov videz menija | Version 1.2 - new menu look
 datum: 1. januar 2027 | 1 January 2027
 vrsta: Posodobitev | Update

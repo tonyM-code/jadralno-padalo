@@ -110,7 +110,7 @@ Jadralno|Para
 padalstvo|gliding
 Slovenija|Slovenia
 Avtor:|Author:
-Verzija: 1.2|Version: 1.2
+Verzija: 1.3|Version: 1.3
 Nova igra|New game
 Nastavitve|Settings
 Knjiga letov|Logbook
@@ -1508,7 +1508,47 @@ Tvoj najboljši rezultat ta teden ostaja {}, {}. mesto.|Your best result this we
 Pika tekma, {}, iz zraka|Accuracy contest, {}, from the air
 Pika tekma, {}, z gore|Accuracy contest, {}, from the hill
 Akro tekma, {}|Acro contest, {}
-{} točk|{} points`;
+{} točk|{} points
+Čez Jelovico do koče na Ratitovcu.|Over Jelovica to the hut on Ratitovec.
+Vzleti z Dražgoške gore, preleti 7 km ob robu Jelovice in pristani na travi pred kočo na Ratitovcu, 500 m višje od štarta. Tam zgoraj so krokarji doma.|Take off from Dražgoška gora, fly 7 km along the edge of Jelovica and land on the grass in front of the hut on Ratitovec, 500 m above launch. Ravens are at home up there.
+Pristani: Koča|Land: Hut
+Zaslon med letom|Flight screen
+Pokaži vse|Show all
+Skrij vse|Hide all
+Zgornji gumbi|Top buttons
+Krilo in zavore|Wing and brakes
+Ušesa, pospeševalnik, rezerva|Big ears, speed bar, reserve
+Klikni del zaslona, da ga skriješ ali pokažeš. Meni ostane vedno. V šoli je vidno vse.|Click a part of the screen to hide or show it. The menu always stays. In the school everything is visible.
+Velikost prikaza|Display size
+Manjši|Smaller
+Običajen|Normal
+Večji|Larger
+skrij ali pokaži vse na zaslonu|hide or show everything on screen
+Zaslon je skrit|Screen hidden
+U ga spet pokaže|Press U to show it again
+Zadnji leti|Latest flights
+Top 10 ta mesec|Top 10 this month
+Ta mesec še ni letov. Poleti prvi!|No flights this month yet. Be the first!
+Krvavec|Krvavec
+Štart je na travniku desno od kapele, proti jugu. Za tabo so koča, oddajnik in smučišče. Preleti Ambrož in pristani na Gradu.|Launch is on the meadow to the right of the chapel, facing south. Behind you are the hut, the transmitter tower and the ski resort. Fly over Ambrož and land at Grad.
+Tvoji leti|Your flights
+Lahko in zmogljivo, mirno v nagibu. Za prelete in hribe.|Light and high performing, calm in pitch. For cross-country and mountains.
+Lahek dvolinijec, okreten in igriv. Delta za v hribe.|Light two-liner, agile and playful. A Delta for the mountains.
+Pridruži se|Join
+Bodi prvi|Be the first
+Klikni pilota in leti z njegovim duhom.|Click a pilot to fly with their ghost.
+Še brez rezultatov ta teden|No results yet this week
+halo|a hall
+grad|the castle
+kočo|a hut
+skedenj|a barn
+kozolec|a hayrack
+bunker|the bunker
+spomenik|the monument
+postajo žičnice|the lift station
+hotel|the hotel
+restavracijo|the restaurant
+oddajnik|the transmitter tower`;
   const E = new Map(), R = [], esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   for (const l of T.split('\n')) { const i = l.indexOf('|'), a = l.slice(0, i), b = l.slice(i + 1); if (!a.includes('{}')) E.set(a, b); else R.push([new RegExp('^' + a.split('{}').map(esc).join('(.+?)') + '$'), b, a.length]); }
   R.sort((a, b) => b[2] - a[2]);
